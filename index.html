@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>商业洞察</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>商业洞察</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
 :root{--bg:#f6f6f6;--paper:#fff;--ink:#171717;--muted:#666666;--line:#e3e3e3;--primary:#171717;--primary-soft:#ededed;--amber:#ad732a;--shadow:0 16px 48px #00000012;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #606060;outline-offset:2px}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:9px 13px}button:hover{background:#f3f3f3}button.primary{background:var(--primary);color:white;border-color:var(--primary);box-shadow:0 2px 4px #00000019}button.primary:hover{background:#333333}button.ghost{background:transparent;border-color:transparent}a{color:var(--primary)}.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.side{background:#ffffff;border-right:1px solid var(--line);padding:27px 17px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;margin:0 8px 35px;font-size:18px;font-weight:700;letter-spacing:.5px}.mark{width:35px;height:35px;border-radius:11px;background:var(--primary);display:grid;place-items:center;color:#fff;font-size:23px}.navcaption{font-size:11px;color:#858585;padding:0 12px;margin-bottom:7px;letter-spacing:1px}.nav{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:11px 12px;text-align:left;color:#555555;margin:2px 0;width:100%}.nav.active{background:var(--primary-soft);color:var(--primary);font-weight:650}.nav .count{margin-left:auto;font-size:12px;opacity:.75}.nav svg{width:18px;height:18px;flex:none}.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;background:#5c9976;border-radius:50%;margin-right:7px}.sidebottom button{margin-top:12px;width:100%;text-align:left}main{padding:39px 45px;max-width:1540px;width:100%;margin:auto;align-self:start}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:30px}.top h1{font-size:29px;letter-spacing:-.6px;margin:0 0 5px;font-weight:670}.top p{margin:0;color:var(--muted)}.actions{display:flex;gap:8px;align-items:center}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}.stat{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:white;text-align:left;display:flex;flex-direction:column;gap:8px}.stat label{color:var(--muted);font-size:13px;cursor:pointer}.stat b{font-size:29px;letter-spacing:-1px;font-weight:650}.stat.active{border-color:#555555;box-shadow:0 0 0 1px #555555}.stat small{font-size:12px;color:#777777}.box{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.toolbar{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}.toolbar h2{font-size:17px;margin:0}.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.filters input{width:230px}.input{border:1px solid #dddddd;border-radius:8px;padding:10px 12px;color:var(--ink);background:#fff;width:100%}.input::placeholder{color:#999999}table{border-collapse:collapse;width:100%;text-align:left}.tablewrap{overflow:auto}th{font-size:12px;color:#777777;font-weight:600;background:#fafafa;padding:13px 20px;white-space:nowrap}td{padding:17px 20px;border-top:1px solid #eeeeee;vertical-align:middle}tr.record{cursor:pointer}tr.record:hover{background:#f9f9f9}.rtitle{font-weight:650;display:block;margin-bottom:3px}.sub{font-size:12px;color:var(--muted);display:block;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill{padding:4px 9px;border-radius:6px;font-size:12px;background:#eeeeee;color:#555555;white-space:nowrap}.pill.research{background:#e6eef8;color:#426185}.pill.validation{background:#fbefda;color:#93631a}.pill.decision{background:#e6f1e9;color:#30654a}.pill.archived{background:#ededed;color:#777}.empty{padding:64px 24px 68px;text-align:center;color:var(--muted)}.empty .graphic{margin:0 auto 20px;width:68px;height:68px;background:#f0f0f0;border-radius:16px;display:grid;place-items:center;color:#555555}.empty h3{font-size:18px;color:var(--ink);margin:0 0 7px}.empty p{margin:0 0 20px}.overlay{position:fixed;inset:0;background:#00000066;z-index:5;display:flex;justify-content:flex-end;backdrop-filter:blur(2px)}.drawer{background:white;width:min(790px,100%);height:100%;overflow:auto;box-shadow:var(--shadow);display:flex;flex-direction:column}.dhead{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;position:sticky;top:0;background:white;z-index:2}.dhead h2{font-size:22px;margin:0 0 5px}.dhead small{color:var(--muted)}.dhead button{align-self:flex-start}.dbody{padding:24px 28px;flex:1}.dfoot{padding:16px 28px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:white;position:sticky;bottom:0;z-index:1}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-weight:600;font-size:13px}.field small{color:var(--muted);font-size:12px}.field textarea{resize:vertical;min-height:85px}.sectiontitle{font-weight:650;font-size:15px;margin:7px 0 12px}.divider{border-top:1px solid var(--line);margin:22px 0}.stepper{display:flex;gap:6px;margin:0 0 20px;flex-wrap:wrap}.step{flex:1;min-width:105px;border:1px solid var(--line);border-radius:8px;padding:10px 8px;color:var(--muted);text-align:center;font-size:12px}.step.active{border-color:#686868;background:#f0f0f0;color:var(--primary);font-weight:650}.tabs{display:flex;border-bottom:1px solid var(--line);gap:17px;margin-bottom:22px;overflow:auto}.tabs button{border:0;border-radius:0;background:none;padding:11px 0;border-bottom:2px solid transparent;color:var(--muted);white-space:nowrap}.tabs button.active{border-color:var(--primary);color:var(--primary);font-weight:650}.details{display:grid;grid-template-columns:1fr 1fr;gap:15px}.kv{border:1px solid var(--line);padding:13px 15px;border-radius:10px;min-width:0}.kv.full{grid-column:1/-1}.kv label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.kv p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.timeline{display:grid;gap:13px}.entry{border:1px solid var(--line);border-radius:11px;padding:16px}.entry h3{margin:0;font-size:15px}.entry .meta{color:var(--muted);font-size:12px;margin:7px 0 13px}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0}.entry label{color:var(--muted);font-size:12px;font-weight:600}.entry .part{margin-top:11px}.inlineform{border:1px solid var(--line);border-radius:11px;padding:18px;margin-top:16px;background:#fafafa}.notice{padding:13px 15px;background:#f0f0f0;border:1px solid #e2e2e2;color:#555555;border-radius:9px;margin-bottom:16px;font-size:13px}.err{background:#faeae8;color:#a53a31;border-radius:7px;padding:10px;margin-bottom:10px;display:none}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222222;color:white;padding:12px 20px;z-index:10;border-radius:10px;box-shadow:var(--shadow)}.hidden{display:none!important}.screenlabel{font-size:12px;color:#707070}.d-flex{display:flex;gap:10px;align-items:center;justify-content:space-between}.muted{color:var(--muted)}.small{font-size:12px}.nowrap{white-space:nowrap}@media(max-width:1000px){main{padding:25px 20px}.shell{grid-template-columns:180px minmax(0,1fr)}.side{padding:20px 9px}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:25px}td,th{padding:12px}}@media(max-width:680px){.shell{display:block}.side{height:auto;position:static;padding:12px;flex-direction:row;align-items:center;overflow:auto;gap:5px}.brand{font-size:14px;margin:0 8px 0 0;white-space:nowrap}.mark{width:26px;height:26px;font-size:17px}.navcaption,.sidebottom,.nav .count,.nav svg{display:none}.nav{width:auto;white-space:nowrap;padding:8px}.top{flex-wrap:wrap}.stats{grid-template-columns:1fr 1fr}.formgrid,.details{grid-template-columns:1fr}.dhead,.dbody,.dfoot{padding:18px}.dhead h2{font-size:18px}.filters input{width:160px}}
 
@@ -370,11 +370,79 @@ function extractProductFields(raw,chosenPlatform="待确认"){
  return {name:explicitTitle||named.name,keywords:named.keywords,platform,kind:platform==="1688"?"进货价":"终端售价",market:domestic&&platform!=="1688"?"国内":region?"国外":"待判断",region:region?.[0]||"",price,candidates,unit,moq,url};
 }
 function timeoutPromise(p,ms,message){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error(message)),ms))]).finally(()=>clearTimeout(timer))}
-let tesseractPromise;
-function loadOCR(){
+// One warm OCR worker per page. The language data uses Tesseract's default IndexedDB cache.
+const OCR_CDNS=[
+ {script:"https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js",options:{}},
+ {script:"https://unpkg.com/tesseract.js@6.0.1/dist/tesseract.min.js",options:{workerPath:"https://unpkg.com/tesseract.js@6.0.1/dist/worker.min.js",corePath:"https://unpkg.com/tesseract.js-core@6.0.0",langPath:"https://tessdata.projectnaptha.com/4.0.0_best_int"}}
+];
+function loadOCRScript(url){
  if(globalThis.Tesseract)return Promise.resolve(Tesseract);
- if(!tesseractPromise)tesseractPromise=new Promise((res,rej)=>{const js=document.createElement("script");js.src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js";js.async=true;js.onload=()=>{if(globalThis.Tesseract)res(Tesseract);else{tesseractPromise=null;rej(Error("识别库不可用"))}};js.onerror=()=>{tesseractPromise=null;js.remove();rej(Error("OCR 组件加载失败，可以手动记录。"))};document.head.append(js)});
- return tesseractPromise;
+ return new Promise((resolve,reject)=>{
+  const js=document.createElement("script");let timer;
+  const finish=(ok)=>{clearTimeout(timer);js.onload=js.onerror=null;if(ok&&globalThis.Tesseract)resolve(Tesseract);else{js.remove();reject(Error("识别组件加载失败"))}};
+  timer=setTimeout(()=>finish(false),15000);js.src=url;js.async=true;js.onload=()=>finish(true);js.onerror=()=>finish(false);document.head.append(js);
+ });
+}
+let ocrWorker=null,ocrPreparing=null,ocrQueue=Promise.resolve(),ocrIdleTimer=null,ocrPending=0,ocrGeneration=0,ocrPhase="准备识别引擎…";
+const ocrListeners=new Set();
+function publishOCR(message){ocrPhase=message;for(const listener of ocrListeners)listener(message)}
+function progressOCR(m){
+ const percent=Math.round(Math.max(0,Math.min(1,m.progress||0))*100);
+ if(m.status==="recognizing text")publishOCR("识别文字 "+percent+"%");
+ else if(m.status==="loading language traineddata")publishOCR("加载中英文语言包 "+percent+"%");
+ else if(m.status==="loading tesseract core")publishOCR("加载识别引擎 "+percent+"%");
+ else if(m.status==="initializing tesseract"||m.status==="initializing api")publishOCR("初始化识别引擎…");
+}
+function retireOCR(worker=ocrWorker){
+ if(!worker||ocrWorker!==worker)return;
+ ocrWorker=null;ocrGeneration++;clearTimeout(ocrIdleTimer);
+ Promise.resolve(worker.terminate()).catch(()=>{});
+}
+function idleOCR(){
+ clearTimeout(ocrIdleTimer);
+ if(ocrPending===0&&ocrWorker)ocrIdleTimer=setTimeout(()=>{if(ocrPending===0)retireOCR()},5*60*1000);
+}
+function prepareOCR(){
+ if(ocrWorker){idleOCR();return Promise.resolve(ocrWorker)}
+ if(ocrPreparing)return ocrPreparing;
+ const generation=++ocrGeneration;
+ ocrPreparing=(async()=>{
+  let lastError;
+  for(let i=0;i<OCR_CDNS.length;i++){
+   const cdn=OCR_CDNS[i];let expired=false;
+   publishOCR(i?"连接备用识别资源…":"准备识别引擎…");
+   try{
+    const lib=await loadOCRScript(cdn.script);
+    const creating=lib.createWorker(["chi_sim","eng"],1,{...cdn.options,logger:m=>{if(!expired&&generation===ocrGeneration)progressOCR(m)}});
+    creating.then(w=>{if(expired)Promise.resolve(w.terminate()).catch(()=>{})}).catch(()=>{});
+    const worker=await timeoutPromise(creating,i?60000:45000,"模型加载超时");
+    ocrWorker=worker;publishOCR("识别引擎已就绪");idleOCR();return worker;
+   }catch(e){expired=true;lastError=e}
+  }
+  publishOCR("识别引擎未就绪");throw lastError||Error("模型加载失败");
+ })().finally(()=>{ocrPreparing=null});
+ return ocrPreparing;
+}
+function warmOCR(){void prepareOCR().catch(()=>{})}
+function runOCR(image,active,report){
+ if(ocrPending&&active())report("等待上一张截图识别…");
+ ocrPending++;clearTimeout(ocrIdleTimer);
+ const run=ocrQueue.then(async()=>{
+  if(!active())return null;
+  const listener=message=>{if(active())report(message)};
+  ocrListeners.add(listener);
+  let worker;
+  try{
+   listener(ocrWorker?"识别文字…":ocrPhase);
+   worker=await prepareOCR();
+   if(!active())return null;
+   listener("识别文字…");
+   return await timeoutPromise(worker.recognize(image),90000,"截图识别超时");
+  }catch(e){if(worker)retireOCR(worker);throw e}
+  finally{ocrListeners.delete(listener)}
+ });
+ ocrQueue=run.catch(()=>{});
+ return run.finally(()=>{ocrPending--;idleOCR()});
 }
 async function decodeScreenshot(file){
  if(typeof file!=="string"&&(!file||!file.type.startsWith("image/")))throw Error("请选择图片。");
@@ -436,7 +504,7 @@ function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
  const recordId=current?.id,formBox=document.createElement("div");formBox.className="product-form";
  const destinations=quick?'<div class="field full quick-target"><label for="captureDestination">记录到</label><select class="input" id="captureDestination"><option value="">新建商品需求</option>'+records.filter(r=>r.stage!=="archived").map(r=>'<option value="'+safe(r.id)+'">'+safe(r.title)+'</option>').join("")+'</select></div><div class="field full" id="quickMarket">'+marketField({})+'</div>':"";
  formBox.innerHTML=(embedded?"":'<h3 class="sectiontitle">'+(existing?"编辑商品证据":"添加商品截图")+'</h3>')+'<'+(embedded?'div':'form')+' id="productForm"><div class="formgrid">'+
-   '<div class="field full"><label>商品截图'+(embedded?"（选填）":"")+'</label><div class="upload-zone" id="productUpload" tabindex="0"><input id="productFile" type="file" accept="image/*" hidden><button type="button" id="pickProduct">＋ 选择截图</button><span class="upload-hint small muted">支持截图、拖拽或粘贴</span><div id="productPreview" class="preview-hidden"></div></div><div class="ocr-status" id="ocrStatus" role="status" '+(embedded?"hidden":"")+'>等待上传</div><div id="ocrCandidates" '+(embedded?"hidden":"")+'></div><div class="product-image-actions" id="productImageActions" hidden><button type="button" id="cropProduct" class="small">裁剪</button><button type="button" id="retryOCR" class="small" disabled>重新识别</button>'+(embedded?'<button type="button" id="removeCaptureImage" class="small" hidden>移除截图</button>':"")+'</div></div>'+
+   '<div class="field full"><label>商品截图'+(embedded?"（选填）":"")+'</label><div class="upload-zone" id="productUpload" tabindex="0"><input id="productFile" type="file" accept="image/*" hidden><button type="button" id="pickProduct">＋ 选择截图</button><span class="upload-hint small muted">支持截图、拖拽或粘贴</span><div id="productPreview" class="preview-hidden"></div></div><div class="ocr-status" id="ocrStatus" role="status" '+(embedded?"hidden":"")+'>等待上传</div><div id="ocrCandidates" '+(embedded?"hidden":"")+'></div><div class="product-image-actions" id="productImageActions" hidden><button type="button" id="cropProduct" class="small">裁剪</button><button type="button" id="retryOCR" class="small" disabled>重新识别</button><button type="button" id="skipOCR" class="small" hidden>暂不识别</button>'+(embedded?'<button type="button" id="removeCaptureImage" class="small" hidden>移除截图</button>':"")+'</div></div>'+
    (embedded?'<div class="product-fields" id="captureProductFields" hidden>':"")+destinations+select("platform","来源平台",["待确认","亚马逊","小红书","淘宝","1688","天猫","京东","拼多多","抖音","其他"],"待确认")+select("kind","价格类型",["终端售价","进货价"],"终端售价")+
    input("name","商品名称","",{full:true,placeholder:"商品标题，可修改识别结果"})+input("keywords","关键词","",{full:true,placeholder:"关键词用逗号分隔，可修改识别结果"})+
    input("price","截图价格 / 区间","",{placeholder:"例如 29.99 或 12.00–15.00"})+select("currency","币种",["待确认","CNY","USD","JPY","EUR","GBP","CAD","AUD","HKD","其他"],"待确认")+
@@ -445,14 +513,14 @@ function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
  const body=host||$("drawer").querySelector(".dbody");body.append(formBox);
  const form=$("productForm"),file=$("productFile"),upload=$("productUpload"),preview=$("productPreview"),status=$("ocrStatus"),retry=$("retryOCR"),save=$("saveProduct");
  let image="",filename="",task=0,busy=false,reading=false,cropSource=null,cropRect=fullCrop();
- const still=()=>document.contains(form)&&(embedded||quick||current?.id===recordId);
+ const still=()=>document.contains(form)&&!$("modal").classList.contains("hidden")&&(embedded||quick||current?.id===recordId);
  if(embedded){form.querySelectorAll("[name]").forEach(el=>el.name="product_"+el.name);form.querySelectorAll("[id^=f_]").forEach(el=>el.id="p_"+el.id.slice(2));form.querySelectorAll("label[for^=f_]").forEach(el=>el.htmlFor="p_"+el.htmlFor.slice(2));}
  const field=k=>embedded?form.querySelector('[name="product_'+k+'"]'):form.elements.namedItem(k);
  const getProduct=()=>image?{...Object.fromEntries(productFields.filter(k=>field(k)).map(k=>[k,field(k).value])),image,filename}:null;
  function reveal(){if(embedded){["ocrStatus","ocrCandidates","productImageActions","captureProductFields","productExtra","removeCaptureImage"].forEach(id=>$(id).hidden=!image);}}
- if(embedded){$("removeCaptureImage").onclick=()=>{task++;busy=false;reading=false;clearAuto();image="";filename="";cropSource=null;cropRect=fullCrop();preview.innerHTML="";preview.className="preview-hidden";file.value="";productFields.forEach(k=>{const el=field(k);if(el)el.value=el.tagName==="SELECT"?el.options[0].value:""});$("ocrCandidates").innerHTML="";reveal();drawerDirty=true};}
+ if(embedded){$("removeCaptureImage").onclick=()=>{task++;busy=false;reading=false;$("skipOCR").hidden=true;clearAuto();image="";filename="";cropSource=null;cropRect=fullCrop();preview.innerHTML="";preview.className="preview-hidden";file.value="";productFields.forEach(k=>{const el=field(k);if(el)el.value=el.tagName==="SELECT"?el.options[0].value:""});$("ocrCandidates").innerHTML="";reveal();drawerDirty=true};}
 
- function showPreview(){preview.innerHTML='<img src="'+safe(image)+'" alt="已上传截图"><div><b>'+safe(filename||"已保存截图")+'</b><span class="small muted">截图已添加</span></div>';preview.className="product-preview";save.disabled=false;retry.disabled=false;$("productImageActions").hidden=false;reveal()}
+ function showPreview(){preview.innerHTML='<img src="'+safe(image)+'" alt="已上传截图"><div><b>'+safe(filename||"已保存截图")+'</b><span class="small muted">截图已添加</span></div>';preview.className="product-preview";save.disabled=false;retry.disabled=false;$("cropProduct").disabled=false;$("skipOCR").hidden=true;$("productImageActions").hidden=false;reveal()}
  if(existing){image=existing.image||"";filename=existing.filename||"";productFields.forEach(k=>{if(field(k)&&existing[k]!==undefined)field(k).value=existing[k]});if(image){showPreview();status.textContent="可编辑识别结果，或重新识别原图。"}}
  if(quick){$("captureDestination").onchange=()=>{$("quickMarket").hidden=!!$("captureDestination").value;drawerDirty=true}}
  const touched=new WeakSet(),auto=new Map();let autoMarket=null;
@@ -481,28 +549,29 @@ function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
   }
   return data;
  }
+ function skipRecognition(){
+  task++;busy=false;retry.disabled=false;$("cropProduct").disabled=false;$("skipOCR").hidden=true;
+  status.dataset.state="";status.textContent="可手动填写，或重新识别。";
+ }
+ $("skipOCR").onclick=skipRecognition;
  async function recognize(){
-  if(!image||busy)return;const own=++task;busy=true;retry.disabled=true;$("cropProduct").disabled=true;status.dataset.state="";status.textContent="加载识别模型…";let worker,expired=false;
+  if(!image||busy)return;
+  const own=++task,active=()=>still()&&own===task;busy=true;retry.disabled=true;$("cropProduct").disabled=true;$("skipOCR").hidden=false;
+  status.dataset.state="";status.textContent=ocrWorker?"识别文字…":"准备识别引擎…";
   try{
-   const lib=await timeoutPromise(loadOCR(),45000,"识别组件加载超时");
-   if(!still()||own!==task)return;
-   const creating=lib.createWorker(["chi_sim","eng"],1,{logger:m=>{if(still()&&own===task&&m.status==="recognizing text")status.textContent="识别中 "+Math.round((m.progress||0)*100)+"%"}});
-   creating.then(w=>{if(expired)w.terminate().catch(()=>{})}).catch(()=>{});
-   worker=await timeoutPromise(creating,90000,"语言模型加载超时");
-   if(!still()||own!==task)return;
-   const result=await timeoutPromise(worker.recognize(image),90000,"截图识别超时");
-   if(!still()||own!==task)return;
+   const result=await runOCR(image,active,message=>{status.textContent=message});
+   if(!active()||!result)return;
    const text=result.data.text||"";field("ocr").value=text;const extracted=applyRecognition(text);
    status.dataset.state=text.trim()?"done":"error";
    status.textContent=text.trim()?(extracted.candidates.length>1&&!extracted.price?"识别完成 · 请选择价格":!extracted.price?"识别完成 · 未读到明确价格":"识别完成 · 已填入可识别字段"):"未识别到文字，可裁剪重试。";
    drawerDirty=true;
-  }catch(e){expired=true;if(still()&&own===task){status.dataset.state="error";status.textContent="识别失败 · "+e.message+"。可重试或手动填写。";}}
-  finally{if(worker)try{await worker.terminate()}catch{}if(still()&&own===task){busy=false;retry.disabled=false;$("cropProduct").disabled=false}}
+  }catch(e){if(active()){status.dataset.state="error";status.textContent="识别失败 · "+e.message+"。可重试或手动填写。"}}
+  finally{if(active()){busy=false;retry.disabled=false;$("cropProduct").disabled=false;$("skipOCR").hidden=true}}
  }
  async function attach(f,reopen=false){
   if(!f||reading)return;
   if(busy){status.textContent="识别中，完成后可重新裁剪。";return}
-  reading=true;status.hidden=false;status.dataset.state="";status.textContent="读取图片…";
+  reading=true;warmOCR();status.hidden=false;status.dataset.state="";status.textContent="读取图片…";
   try{
    const source=reopen&&cropSource?cropSource:await decodeScreenshot(f);
    if(!still())return;
@@ -518,9 +587,9 @@ function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
   finally{reading=false}
  }
  $("cropProduct").onclick=()=>{if(image)attach(cropSource||image,true)};
- $("pickProduct").onclick=()=>file.click();file.onchange=()=>attach(file.files[0]);upload.addEventListener("dragover",e=>{e.preventDefault();upload.classList.add("drag")});upload.addEventListener("dragleave",()=>upload.classList.remove("drag"));upload.addEventListener("drop",e=>{e.preventDefault();upload.classList.remove("drag");attach(e.dataTransfer.files[0])});form.addEventListener("paste",e=>{const f=[...e.clipboardData?.items||[]].find(i=>i.type.startsWith("image/"))?.getAsFile();if(f){e.preventDefault();attach(f)}});
+ $("pickProduct").onclick=()=>{warmOCR();file.click()};file.onchange=()=>attach(file.files[0]);upload.addEventListener("dragover",e=>{e.preventDefault();upload.classList.add("drag")});upload.addEventListener("dragleave",()=>upload.classList.remove("drag"));upload.addEventListener("drop",e=>{e.preventDefault();upload.classList.remove("drag");attach(e.dataTransfer.files[0])});form.addEventListener("paste",e=>{const f=[...e.clipboardData?.items||[]].find(i=>i.type.startsWith("image/"))?.getAsFile();if(f){e.preventDefault();attach(f)}});
  retry.onclick=recognize;form.addEventListener("input",()=>drawerDirty=true);field("ocr").addEventListener("change",()=>applyRecognition(field("ocr").value));field("platform").addEventListener("change",()=>{if(field("platform").value==="1688"&&!touched.has(field("kind"))){field("kind").value="进货价";auto.set(field("kind"),"进货价")}if(field("ocr").value)applyRecognition(field("ocr").value)});
- if(embedded){return {getProduct,loading:()=>reading,attach,stop:()=>{task++;busy=false}}}
+ if(embedded){warmOCR();return {getProduct,loading:()=>reading,attach,stop:()=>{task++;busy=false}}}
  $("cancelProduct").onclick=()=>{if(drawerDirty&&!confirm("放弃未保存的截图？"))return;task++;drawerDirty=false;if(quick)closeDrawer(true);else renderDetail()};
  form.onsubmit=async e=>{e.preventDefault();if(!image||!still()||save.disabled)return;save.disabled=true;try{let p=Object.fromEntries(new FormData(form));const product={...p,image,filename};
     if(quick){const dest=$("captureDestination").value;let saved;
@@ -533,5 +602,5 @@ function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
 }
 
 let timer;function toast(s){clearTimeout(timer);$("toast").textContent=s;$("toast").classList.remove("hidden");timer=setTimeout(()=>$("toast").classList.add("hidden"),3500)}
-load().then(()=>{if(new URLSearchParams(location.search).get("capture")==="1")openNew()});
+load().then(()=>{if(new URLSearchParams(location.search).get("capture")==="1")openNew();else if(matchMedia("(max-width:680px)").matches&&!navigator.connection?.saveData&&!["slow-2g","2g"].includes(navigator.connection?.effectiveType))setTimeout(warmOCR,700)});
 </script></body></html>
