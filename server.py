@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Local-only Commercial Insights workspace. Python 3.9+, no packages."""
-import os, json, uuid, threading, tempfile
+import os, json, uuid, threading, tempfile, re
 from pathlib import Path
 from datetime import datetime, timezone
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -27,6 +27,17 @@ def string(value): return str(value or "").strip()
 def entry(payload,kind):
     fields = {"research": ("type","question","summary","evidence","counter","unknown","next_action"),"validation": ("hypothesis","method","criteria","budget","result","conclusion"),"decision": ("outcome","reason","review_date")}[kind]
     return {"id":uuid.uuid4().hex[:10], "created_at":now(), **{k:string(payload.get(k)) for k in fields}}
+PRODUCT_FIELDS=("kind","platform","name","keywords","price","currency","unit","moq","url","ocr","note","filename")
+def valid_image(v):
+    return isinstance(v,str) and len(v)<=2600000 and bool(re.fullmatch(r"data:image/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+",v))
+def product_entry(p):
+    if not isinstance(p,dict) or not valid_image(p.get("image")):
+        raise ValueError("请上传有效商品截图")
+    out={"id":uuid.uuid4().hex[:10],"created_at":now(),"image":p["image"]}
+    out.update({k:string(p.get(k))[:30000 if k=="ocr" else 2000] for k in PRODUCT_FIELDS})
+    if out["kind"] not in ("终端售价","进货价") or not out["platform"]:
+        raise ValueError("请选择价格类型和平台")
+    return out
 def update(r,p):
     expected=p.get("revision")
     if expected!=r["revision"]: raise RuntimeError("记录已发生变化，请刷新后重试。")
@@ -49,6 +60,8 @@ def update(r,p):
         if item["outcome"] not in DECISIONS or not item["outcome"] or not item["reason"]:raise ValueError("请填写决策及理由。")
         r["decisions"].append(item)
         r["stage"]="archived" if item["outcome"]=="放弃" else "decision"
+    if "product" in p:
+        r.setdefault("products",[]).append(product_entry(p["product"]))
     r["updated_at"]=now();r["revision"]+=1
     return r
 class Handler(BaseHTTPRequestHandler):
@@ -82,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
                 if self.command=="POST" and path=="/api/records":
                     title=string(p.get("title"))
                     if not title:raise ValueError("请填写需求名称。")
-                    r={"id":"O-"+datetime.now().strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),"created_at":now(),"updated_at":now(),"revision":1,"stage":"discovered",**{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[]}
+                    r={"id":"O-"+datetime.now().strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),"created_at":now(),"updated_at":now(),"revision":1,"stage":"discovered",**{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[]}
                     records.insert(0,r);save(records);return self.reply(201,r)
                 if self.command=="PATCH" and path.startswith("/api/records/"):
                     r=next((r for r in records if r["id"]==path.split("/")[-1]),None)
