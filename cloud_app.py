@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from flask import Flask, request, jsonify, Response, send_file
 from psycopg import connect
 from psycopg.types.json import Jsonb
-from server import FIELDS, STAGES, DECISIONS, string, now, update, valid_image
+from server import FIELDS, STAGES, DECISIONS, string, now, update, valid_image, product_entry, shortcut_capture
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 50_000_000
@@ -79,7 +79,7 @@ def make_record(p):
     return normalize_market({
         "id":"O-"+datetime.now(timezone.utc).strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),
         "created_at":now(),"updated_at":now(),"revision":1,"stage":"discovered",
-        **{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[]
+        **{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[product_entry(p["product"])] if p.get("product") else []
     })
 
 def write(conn,r):
@@ -111,6 +111,14 @@ def create():
     r=make_record(payload())
     with db() as conn: write(conn,r)
     return jsonify(r),201
+
+@app.post("/api/capture")
+def capture_from_iphone():
+    # The share-sheet shortcut sends JPEG base64 and on-device OCR as JSON.
+    # The normal private-app authentication applies; no public upload endpoint.
+    r=make_record(shortcut_capture(payload()))
+    with db() as conn: write(conn,r)
+    return jsonify(status="saved", id=r["id"], title=r["title"], product=r["products"][0]["name"]),201
 
 @app.patch("/api/records/<ident>")
 def patch_record(ident):
