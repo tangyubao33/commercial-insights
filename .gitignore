@@ -1,0 +1,6 @@
+data/
+.env
+.env.*
+*.json.backup
+__pycache__/
+.venv/
