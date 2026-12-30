@@ -38,6 +38,45 @@ def product_entry(p):
     if out["kind"] not in ("终端售价","进货价") or not out["platform"]:
         raise ValueError("请选择价格类型和平台")
     return out
+def shortcut_capture(p):
+    """Normalize text extracted on an iPhone; ambiguous prices remain undecided."""
+    text=string(p.get("ocr"))[:30000]
+    image=string(p.get("image_base64"))
+    image="data:image/jpeg;base64,"+re.sub(r"\s+","",image)
+    if not valid_image(image):raise ValueError("请传输不超过约 1.9 MB 的 JPEG 图片")
+    platforms=("亚马逊","小红书","淘宝","1688","天猫","京东","拼多多","抖音")
+    platform=string(p.get("platform")) or "待确认"
+    if platform=="待确认":
+        markers=(("1688",r"1688\.com|阿里巴巴"),("亚马逊",r"\bamazon\b|亚马逊"),("小红书",r"小红书"),("淘宝",r"淘宝|taobao"),("天猫",r"天猫|tmall"),("京东",r"京东|jd\.com"),("拼多多",r"拼多多"),("抖音",r"抖音"))
+        platform=next((name for name,pattern in markers if re.search(pattern,text,re.I)),"待确认")
+    if platform not in (*platforms,"待确认","其他"):platform="其他"
+    market=string(p.get("market"))
+    if market not in ("国内","国外"):market="待判断"
+    kind=string(p.get("kind")) or ("进货价" if platform=="1688" else "终端售价")
+    amount=r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?"
+    span=amount+r"(?:\s*[-~～至–—]\s*[¥￥$€£]?\s*"+amount+r")?"
+    prefix=re.compile(r"(人民币|CNY|RMB|US\$|USD|JPY|EUR|GBP|[¥￥$€£])\s*("+span+r")",re.I)
+    suffix=re.compile(r"("+span+r")\s*(元|人民币|美元|日元|欧元|英镑)",re.I)
+    candidates={}
+    currency_map={"人民币":"CNY","RMB":"CNY","CNY":"CNY","元":"CNY","USD":"USD","US$":"USD","美元":"USD","JPY":"JPY","日元":"JPY","EUR":"EUR","€":"EUR","欧元":"EUR","GBP":"GBP","£":"GBP","英镑":"GBP"}
+    for regex,reverse in ((prefix,False),(suffix,True)):
+        for m in regex.finditer(text):
+            raw,price=(m[2],m[1]) if reverse else (m[1],m[2])
+            currency=currency_map.get(raw.upper(),"CNY" if raw in "¥￥" and platform in platforms[1:] else "待确认")
+            price=re.sub(r"\s*[-~～至–—]\s*[¥￥$€£]?\s*","–",price.replace(",",""))
+            candidates[(currency,price)]=m[0]
+    currency,price=next(iter(candidates)) if len(candidates)==1 else ("待确认","")
+    ignored=r"^(?:amazon|淘宝|天猫|1688|小红书|京东|搜索|分享|店铺|收藏|立即购买|加入购物车|购物车|客服|首页|返回|全部|详情|评价|推荐|优惠券|领券|已售|销量|包邮|shipping|add to cart|buy now|reviews|ratings|sponsored|prime|delivery|details|product details|price|coupon|free returns)(?:\s|$)"
+    lines=[]
+    for line in text.splitlines():
+        line=" ".join(line.split())
+        if 4<=len(line)<=160 and any(c.isalpha() for c in line) and not re.search(ignored,line,re.I) and not re.search(r"[¥￥$€£]|\d+\s*(?:元|%|人付款|件已售|条评价)",line) and line not in lines:lines.append(line)
+        if len(lines)==4:break
+    name=string(p.get("title")) or (lines[0][:110] if lines else "")
+    note="iPhone 分享采集 · 请核对识别结果。"
+    if len(candidates)>1:note+=" 多个候选价格："+ "、".join(list(candidates.values())[:15])
+    product={"image":image,"kind":kind,"platform":platform,"name":name,"keywords":"，".join(x[:65] for x in lines),"price":price,"currency":currency,"ocr":text,"note":note,"filename":"iPhone 截图.jpg"}
+    return {"title":name or "商品截图 · "+datetime.now(timezone.utc).strftime("%Y-%m-%d"),"market":market,"source":platform,"product":product}
 def update(r,p):
     expected=p.get("revision")
     if expected!=r["revision"]: raise RuntimeError("记录已发生变化，请刷新后重试。")
@@ -62,6 +101,14 @@ def update(r,p):
         r["stage"]="archived" if item["outcome"]=="放弃" else "decision"
     if "product" in p:
         r.setdefault("products",[]).append(product_entry(p["product"]))
+    if "product_edit" in p:
+        patch=p["product_edit"]
+        if not isinstance(patch,dict):raise ValueError("商品证据格式无效")
+        existing=next((x for x in r.get("products",[]) if x["id"]==patch.get("id")),None)
+        if not existing:raise ValueError("商品证据不存在")
+        replacement=product_entry({**existing,**patch})
+        replacement.update(id=existing["id"],created_at=existing["created_at"])
+        r["products"][r["products"].index(existing)]=replacement
     r["updated_at"]=now();r["revision"]+=1
     return r
 class Handler(BaseHTTPRequestHandler):
@@ -96,6 +143,7 @@ class Handler(BaseHTTPRequestHandler):
                     title=string(p.get("title"))
                     if not title:raise ValueError("请填写需求名称。")
                     r={"id":"O-"+datetime.now().strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),"created_at":now(),"updated_at":now(),"revision":1,"stage":"discovered",**{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[]}
+                    if p.get("product"):r["products"].append(product_entry(p["product"]))
                     records.insert(0,r);save(records);return self.reply(201,r)
                 if self.command=="PATCH" and path.startswith("/api/records/"):
                     r=next((r for r in records if r["id"]==path.split("/")[-1]),None)
