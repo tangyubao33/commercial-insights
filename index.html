@@ -37,8 +37,20 @@
 .quick-footer button.primary{min-width:120px}.quick-capture .product-form{margin:0;border:0;padding:0}.quick-capture .sectiontitle{display:none}.quick-capture .upload-zone{min-height:132px}.quick-capture .upload-zone button{background:var(--green);color:white;border:0;padding:14px 24px;font-weight:650}.quick-capture .formgrid{gap:14px}.quick-capture .capture-extra{margin:12px 0}.quick-capture .quick-target{margin-top:10px}.quick-capture .product-preview img{max-height:146px;object-fit:contain}.quick-capture .product-preview{max-width:100%}.quick-capture .product-preview div{min-width:0;overflow-wrap:anywhere}.quick-capture .dbody{padding-bottom:0}
 .mobile-tools{display:none}
 @media(max-width:680px){main{padding:18px 14px 24px}.side{display:block;padding:10px 14px 8px;overflow:visible}.side .brand{margin-bottom:8px}.side nav{display:flex;overflow:auto;gap:3px}.side .nav{flex:none;padding:8px}.top{gap:12px}.actions{width:100%}.actions button{flex:1;min-height:44px}.actions button:first-child{flex:0}.quick-actions{flex:1}.quick-actions button{flex:1}.drawer{height:100%;min-height:0}.dhead{padding:16px max(16px,env(safe-area-inset-left)) 12px}.dbody{padding:16px}.dfoot{padding:12px 12px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}.input{font-size:16px}.quick-capture .input{min-height:44px}.quick-capture .formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.quick-capture .field.full{grid-column:1/-1}.quick-capture .product-form .field label{font-size:13px}.quick-footer button{min-height:46px}.quick-footer button.primary{flex:1}.quick-capture .market-options span{padding:12px 4px}.mobile-tools{display:block;margin-top:14px;font-size:12px;color:var(--muted)}.mobile-tools button{margin-top:8px;min-height:36px}.quick-capture .product-preview img{max-height:116px}}
+/* Optional screenshot lives inside the same demand capture wizard. */
+#captureEvidence{grid-column:1/-1;margin:0}#captureEvidence .product-form{margin:0;border:0;padding:0;background:transparent}
+#captureEvidence .upload-zone{padding:12px 15px;align-items:flex-start;gap:6px}
+#captureEvidence .upload-zone button{color:var(--green);border-color:#a8bdad;min-height:38px}
+#captureEvidence .product-preview{width:100%;min-width:0}
+#captureEvidence .product-preview img{max-height:120px;object-fit:contain}
+#captureEvidence [hidden]{display:none!important}
+#captureEvidence .product-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-column:1/-1}
+#captureEvidence .product-fields .full{grid-column:1/-1}
+#captureEvidence .capture-extra{margin-top:12px}
+#captureEvidence .product-form .formgrid{gap:10px}
+@media(max-width:480px){#captureEvidence .product-fields{grid-template-columns:1fr}#captureEvidence .product-fields .full{grid-column:1/-1}}
 </style></head>
-<body><div class="shell"><aside class="side"><div class="brand"><div class="mark">↗</div>商业洞察</div><div class="navcaption">研究工作台</div><nav id="nav"></nav><div class="sidebottom"><div><span class="dot" id="connection"></span><span id="connectionText">本地记录库</span></div><p id="storageHelp">浏览器数据库保存（含截图）。换设备前请导出备份；清除站点数据会丢失记录。</p><button onclick="exportAll()">↓ 导出记录库 JSON</button><button onclick="document.getElementById('importFile').click()">↑ 导入 / 合并记录库</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importRecords(this)"></div></aside><main><div class="top"><div><h1 id="pageTitle">全部需求</h1><p id="pageSub">从真实信号到经过验证的商业机会。</p></div><div class="actions"><button onclick="load()">↻ 刷新</button><div class="quick-actions"><button onclick="openNew()">＋ 新建需求</button><button class="primary" onclick="openQuickCapture()">＋ 截图采集</button></div></div></div><div class="stats" id="stats"></div><div class="box"><div class="toolbar"><h2 id="listTitle">需求记录库</h2><div class="filters"><input class="input" id="search" placeholder="搜索需求、场景或编号" oninput="renderList()"><select class="input" style="width:auto" id="marketFilter" onchange="renderList()" aria-label="市场范围"><option value="">全部市场</option><option>国内</option><option>国外</option><option>待判断</option></select><select class="input" style="width:auto" id="sort" onchange="renderList()"><option value="updated">最近更新</option><option value="created">最近创建</option></select></div></div><div id="list"></div></div><details class="mobile-tools"><summary>记录库备份与同步</summary><p id="mobileStorageHelp">当前设备保存，请定期导出。</p><button onclick="exportAll()">导出记录库</button> <button onclick="document.getElementById('importFile').click()">导入记录库</button></details></main></div><div id="modal" class="overlay hidden" onclick="if(event.target===this)closeDrawer()"><section class="drawer" id="drawer" role="dialog" aria-modal="true"></section></div><div id="toast" class="toast hidden"></div>
+<body><div class="shell"><aside class="side"><div class="brand"><div class="mark">↗</div>商业洞察</div><div class="navcaption">研究工作台</div><nav id="nav"></nav><div class="sidebottom"><div><span class="dot" id="connection"></span><span id="connectionText">本地记录库</span></div><p id="storageHelp">浏览器数据库保存（含截图）。换设备前请导出备份；清除站点数据会丢失记录。</p><button onclick="exportAll()">↓ 导出记录库 JSON</button><button onclick="document.getElementById('importFile').click()">↑ 导入 / 合并记录库</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importRecords(this)"></div></aside><main><div class="top"><div><h1 id="pageTitle">全部需求</h1><p id="pageSub">从真实信号到经过验证的商业机会。</p></div><div class="actions"><button onclick="load()">↻ 刷新</button><button class="primary" onclick="openNew()">＋ 新建需求</button></div></div><div class="stats" id="stats"></div><div class="box"><div class="toolbar"><h2 id="listTitle">需求记录库</h2><div class="filters"><input class="input" id="search" placeholder="搜索需求、场景或编号" oninput="renderList()"><select class="input" style="width:auto" id="marketFilter" onchange="renderList()" aria-label="市场范围"><option value="">全部市场</option><option>国内</option><option>国外</option><option>待判断</option></select><select class="input" style="width:auto" id="sort" onchange="renderList()"><option value="updated">最近更新</option><option value="created">最近创建</option></select></div></div><div id="list"></div></div><details class="mobile-tools"><summary>记录库备份与同步</summary><p id="mobileStorageHelp">当前设备保存，请定期导出。</p><button onclick="exportAll()">导出记录库</button> <button onclick="document.getElementById('importFile').click()">导入记录库</button></details></main></div><div id="modal" class="overlay hidden" onclick="if(event.target===this)closeDrawer()"><section class="drawer" id="drawer" role="dialog" aria-modal="true"></section></div><div id="toast" class="toast hidden"></div>
 <script>
 const stageNames={discovered:"待研究",research:"扩展研究",validation:"待验证",decision:"决策池",archived:"已归档"};
 const descriptions={all:"从真实信号到经过验证的商业机会。",discovered:"记录真实用户行为、原文和场景，保留尚未验证的假设。",research:"围绕一个需求不断积累研究结论、证据和反证。",validation:"记录验证方案、成功标准以及实际市场反馈。",decision:"汇总研究和验证结果，决定继续、调整、暂缓或放弃。",archived:"保留已经放弃或归档的机会及经验。"};
@@ -95,15 +107,15 @@ $("list").innerHTML='<div class="tablewrap"><table><thead><tr><th>需求 / 编�
 const input=(name,label,value="",opts={})=>'<div class="field '+(opts.full?"full":"")+'"><label for="f_'+name+'">'+label+(opts.required?" *":"")+'</label>'+(opts.area?'<textarea class="input" id="f_'+name+'" name="'+name+'" placeholder="'+safe(opts.placeholder||"")+'" '+(opts.required?"required":"")+'>'+safe(value)+'</textarea>':'<input class="input" id="f_'+name+'" name="'+name+'" value="'+safe(value)+'" placeholder="'+safe(opts.placeholder||"")+'" '+(opts.required?"required":"")+'>')+(opts.help?'<small>'+safe(opts.help)+'</small>':"")+'</div>';
 const select=(name,label,options,value)=>'<div class="field"><label>'+label+'</label><select class="input" name="'+name+'">'+options.map(v=>'<option '+(v===value?"selected":"")+'>'+safe(v)+'</option>').join("")+'</select></div>';
 const captureSteps=[
- {label:"记录信号",title:"你发现了什么？",intro:"记下最值得注意的一条信号。只填一个标题，也可以先保存。"},
+ {label:"记录信号",title:"你发现了什么？",intro:"记下最值得注意的一条信号。只填一个标题或上传一张截图，就可以先保存。"},
  {label:"补充证据",title:"在什么情况下发生？",intro:"补充来源和使用场景，方便以后找到原始证据。全部选填。"},
  {label:"形成假设",title:"值得进一步了解什么？",intro:"先提出问题，不必急于给出答案。全部选填，以后也可以补充。"}
 ];
 function marketField(r={}){
  return '<fieldset class="market-field field full"><legend>目标市场</legend><div class="market-options" role="radiogroup" aria-label="目标市场">'+["国内","国外","待判断"].map(x=>'<label class="market-option"><input type="radio" name="market" value="'+x+'" '+(marketLabel(r)===x?"checked":"")+'><span>'+x+'</span></label>').join("")+'</div><small>按需求发生的市场选择，后续研究会以此为范围。</small></fieldset>';
 }
-function captureFields(r={}){
- const first=input("title","需求标题",r.title,{required:true,full:true,placeholder:"例如：夫妻共同核对家庭账单"})+marketField(r)+'<div class="capture-raw" style="grid-column:1/-1">'+input("raw","原始信号（选填）",r.raw,{full:true,area:true,placeholder:"看到了什么？用户说了什么，或做了什么？",help:"保留原话或真实行为，不用总结成产品方案。"})+'</div>';
+function captureFields(r={},includeEvidence=false){
+ const first=input("title","需求标题",r.title,{required:!includeEvidence,full:true,placeholder:"例如：夫妻共同核对家庭账单"})+marketField(r)+(includeEvidence?'<div id="captureEvidence"></div>':"")+'<div class="capture-raw" style="grid-column:1/-1">'+input("raw","原始信号（选填）",r.raw,{full:true,area:true,placeholder:"看到了什么？用户说了什么，或做了什么？",help:"保留原话或真实行为，不用总结成产品方案。"})+'</div>';
  const context=input("source","信息来源",r.source,{placeholder:"小红书、Reddit、访谈、生活观察"})+input("url","原始链接",r.url,{placeholder:"粘贴帖子或评论链接"})+input("audience","目标人群",r.audience,{placeholder:"谁遇到了这个问题？"})+input("category","领域 / 标签",r.category,{placeholder:"家居、家庭财务、海外消费等"})+input("market_region","具体国家 / 地区（选填）",r.market_region,{full:true,placeholder:"例如：中国大陆、美国、日本、欧洲"})+input("scenario","发生场景",r.scenario,{full:true,area:true,placeholder:"在什么时间、场合或任务中发生？"});
  const extra=input("frequency","发生频率",r.frequency,{placeholder:"每周 / 偶尔 / 未知"})+input("cost","付出成本",r.cost,{placeholder:"时间、金钱、精力"})+input("workaround","现在怎么解决",r.workaround,{full:true,area:true,placeholder:"已有工具、手动替代、自制方案等"});
  const last=input("problem","我认为存在的问题",r.problem,{full:true,area:true,placeholder:"用户想完成什么？遇到了哪些阻碍？"})+input("hypothesis","可能的需求假设",r.hypothesis,{full:true,area:true,placeholder:"用户可能需要……（暂时不用确定）"})+input("next_action","下一步研究问题",r.next_action,{full:true,placeholder:"例如：有多少人遇到类似问题？是否已经为此付费？"});
@@ -119,13 +131,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").classLi
 function header(title,sub){return '<div class="dhead"><div><h2>'+safe(title)+'</h2><small>'+safe(sub)+'</small></div><button class="ghost" aria-label="关闭" onclick="closeDrawer()">✕</button></div>'}
 function openNew(edit=false){
  let r=edit?current:{},step=0,saving=false;
- const panels=captureFields(r);
+ const panels=captureFields(r,!edit);
  const progress=captureSteps.map((st,i)=>'<button type="button" class="capture-step" data-step="'+i+'"><span class="capture-num">'+(i+1)+'</span><span class="capture-step-label">'+st.label+'</span></button>').join("");
  showDrawer(header(edit?"编辑需求":"新建需求","分步记录 · 随时保存，稍后补充")+
  '<form id="capture" style="display:contents" novalidate><div class="capture-progress" aria-label="录入步骤">'+progress+'</div><div class="dbody" id="captureBody"><div class="err" id="formError" role="alert"></div>'+
  captureSteps.map((st,i)=>'<section class="capture-panel" data-panel="'+i+'" '+(i?"hidden":"")+'><h3 class="capture-heading">'+st.title+'</h3><p class="capture-intro">'+st.intro+'</p>'+panels[i]+'</section>').join("")+
- '</div><div class="dfoot capture-footer"><button type="button" id="captureBack">取消</button><div class="capture-controls"><button type="button" id="captureProduct" title="保存后添加商品截图">＋ 商品截图</button><button type="submit" class="capture-save" id="captureSave">先保存</button><button type="button" class="primary" id="captureNext">下一步</button></div></div></form>');
- const form=$("capture"),next=$("captureNext"),save=$("captureSave"),back=$("captureBack"),product=$("captureProduct");let goProduct=false;product.onclick=()=>{if(hasTitle()){goProduct=true;form.requestSubmit()}};
+ '</div><div class="dfoot capture-footer"><button type="button" id="captureBack">取消</button><div class="capture-controls"><button type="submit" class="capture-save" id="captureSave">先保存</button><button type="button" class="primary" id="captureNext">下一步</button></div></div></form>');
+ const form=$("capture"),next=$("captureNext"),save=$("captureSave"),back=$("captureBack");const evidence=edit?null:addProduct({embedded:true,host:$("captureEvidence")});
+ if(evidence)form.addEventListener("paste",e=>{if(step!==0||e.defaultPrevented||$("productForm").contains(e.target))return;const f=[...e.clipboardData?.items||[]].find(i=>i.type.startsWith("image/"))?.getAsFile();if(f){e.preventDefault();evidence.attach(f)}});
  function showStep(n,focus=true){
    step=n;form.querySelectorAll("[data-panel]").forEach((el,i)=>el.hidden=i!==step);
    form.querySelectorAll("[data-step]").forEach((el,i)=>{el.classList.toggle("active",i===step);el.classList.toggle("done",i<step);el.setAttribute("aria-current",i===step?"step":"false");el.querySelector(".capture-num").textContent=i<step?"✓":i+1;});
@@ -135,8 +148,9 @@ function openNew(edit=false){
    if(focus){const active=form.querySelector("[data-panel]:not([hidden])");active.querySelector("input,textarea")?.focus({preventScroll:true});}
  }
  function hasTitle(){
-   if($("f_title").value.trim())return true;
-   showStep(0,false);err("先给这个需求起个标题，就可以保存了。");$("f_title").focus();return false;
+   if(evidence?.loading()){err("截图正在读取，请稍等片刻。");return false}
+   if($("f_title").value.trim()||evidence?.getProduct())return true;
+   showStep(0,false);err("请填写需求标题或上传截图。");$("f_title").focus();return false;
  }
  form.addEventListener("input",()=>drawerDirty=true);
  form.querySelectorAll("[data-step]").forEach((el,i)=>el.onclick=()=>{if(i<=step||hasTitle())showStep(i)});
@@ -144,11 +158,13 @@ function openNew(edit=false){
  back.onclick=()=>{if(step>0)showStep(step-1);else if(edit)openDetail(r.id);else closeDrawer();};
  form.onsubmit=async e=>{
    e.preventDefault();if(saving||!hasTitle())return;
-   saving=true;save.disabled=true;next.disabled=true;product.disabled=true;save.textContent="正在保存…";
-   const payload=Object.fromEntries(new FormData(form));
+   saving=true;save.disabled=true;next.disabled=true;save.textContent="正在保存…";
+   const values=Object.fromEntries(new FormData(form)),payload={};recordFields.forEach(k=>{if(k in values)payload[k]=values[k]});
+   const attached=evidence?.getProduct();
+   if(attached){payload.product=attached;if(!payload.title.trim())payload.title=attached.name||"商品截图 · "+format(iso());if(!payload.source&&attached.platform!=="待确认")payload.source=attached.platform;}
    try{let saved=await api(edit?"/api/records/"+r.id:"/api/records",edit?"PATCH":"POST",edit?{...payload,revision:r.revision}:payload);
-    drawerDirty=false;await load();toast("需求已保存");openDetail(saved.id);if(goProduct){changeTab("products");addProduct()}
-   }catch(e){saving=false;goProduct=false;save.disabled=false;next.disabled=false;product.disabled=false;save.textContent=step===captureSteps.length-1?"保存需求":"先保存";err(e.message);}
+    evidence?.stop();drawerDirty=false;await load();toast("需求已保存");openDetail(saved.id);if(attached)changeTab("products")
+   }catch(e){saving=false;save.disabled=false;next.disabled=false;save.textContent=step===captureSteps.length-1?"保存需求":"先保存";err(e.message);}
  };
  showStep(0,false);
 }
@@ -242,46 +258,46 @@ async function compressScreenshot(file){
   return data;
  }finally{URL.revokeObjectURL(url)}
 }
-function openQuickCapture(){
- if(drawerDirty&&!confirm("放弃未保存内容？"))return;
- current=null;
- showDrawer(header("截图采集","选择相册截图，识别后直接记录")+'<div class="dbody"></div>');
- $("drawer").classList.add("quick-capture");
- addProduct({quick:true});
-}
+function openQuickCapture(){openNew()}
 function editProduct(id){const p=(current?.products||[]).find(x=>x.id===id);if(!p)return;if(drawerDirty&&!confirm("放弃未保存内容？"))return;renderDetail();addProduct({existing:p})}
-function addProduct({quick=false,existing=null}={}){
+function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
  if($("productForm")){$("productForm").scrollIntoView({behavior:"smooth"});return}
  const recordId=current?.id,formBox=document.createElement("div");formBox.className="product-form";
  const destinations=quick?'<div class="field full quick-target"><label for="captureDestination">记录到</label><select class="input" id="captureDestination"><option value="">新建商品需求</option>'+records.filter(r=>r.stage!=="archived").map(r=>'<option value="'+safe(r.id)+'">'+safe(r.title)+'</option>').join("")+'</select></div><div class="field full" id="quickMarket">'+marketField({})+'</div>':"";
- formBox.innerHTML='<h3 class="sectiontitle">'+(existing?"编辑商品证据":"添加商品截图")+'</h3><form id="productForm"><div class="formgrid">'+
-   '<div class="field full"><label>商品截图</label><div class="upload-zone" id="productUpload" tabindex="0"><input id="productFile" type="file" accept="image/*" hidden><button type="button" id="pickProduct">＋ 选择截图</button><span class="small muted">从相册选择截图，也支持粘贴图片；每次一张</span><div id="productPreview" class="preview-hidden"></div></div><div class="ocr-status" id="ocrStatus" role="status">上传后在浏览器中提取文字、价格和关键词。</div><div id="ocrCandidates"></div><button type="button" id="retryOCR" class="small" disabled>重新识别</button></div>'+
-   destinations+select("platform","来源平台",["待确认","亚马逊","小红书","淘宝","1688","天猫","京东","拼多多","抖音","其他"],"待确认")+select("kind","价格类型",["终端售价","进货价"],"终端售价")+
+ formBox.innerHTML=(embedded?"":'<h3 class="sectiontitle">'+(existing?"编辑商品证据":"添加商品截图")+'</h3>')+'<'+(embedded?'div':'form')+' id="productForm"><div class="formgrid">'+
+   '<div class="field full"><label>商品截图'+(embedded?"（选填）":"")+'</label><div class="upload-zone" id="productUpload" tabindex="0"><input id="productFile" type="file" accept="image/*" hidden><button type="button" id="pickProduct">＋ 选择截图</button><span class="small muted">上传、拖拽或粘贴一张截图'+(embedded?"，可自动识别商品与价格":"")+'</span><div id="productPreview" class="preview-hidden"></div></div><div class="ocr-status" id="ocrStatus" role="status" '+(embedded?"hidden":"")+'>上传后在浏览器中提取文字、价格和关键词。</div><div id="ocrCandidates" '+(embedded?"hidden":"")+'></div><button type="button" id="retryOCR" class="small" disabled '+(embedded?"hidden":"")+'>重新识别</button>'+(embedded?'<button type="button" id="removeCaptureImage" class="small" hidden>移除截图</button>':"")+'</div>'+
+   (embedded?'<div class="product-fields" id="captureProductFields" hidden>':"")+destinations+select("platform","来源平台",["待确认","亚马逊","小红书","淘宝","1688","天猫","京东","拼多多","抖音","其他"],"待确认")+select("kind","价格类型",["终端售价","进货价"],"终端售价")+
    input("name","商品名称","",{full:true,placeholder:"商品标题，可修改识别结果"})+input("keywords","关键词","",{full:true,placeholder:"关键词用逗号分隔，可修改识别结果"})+
    input("price","截图价格 / 区间","",{placeholder:"例如 29.99 或 12.00–15.00"})+select("currency","币种",["待确认","CNY","USD","JPY","EUR","GBP","CAD","AUD","HKD","其他"],"待确认")+
-   '</div><details class="capture-extra"><summary>其他信息（选填）</summary><div class="formgrid">'+input("unit","规格 / 计价单位","",{placeholder:"例如 1 件、1 套、100 个"})+input("moq","起订量（选填）","",{placeholder:"例如 100 件起批"})+input("url","商品链接","",{full:true,placeholder:"可选"})+input("note","其他价格条件","",{full:true,area:true,placeholder:"运费、优惠券、数量阶梯、颜色规格等"})+
-   '</div>'+input("ocr","识别原文（可编辑）","",{full:true,area:true})+'</details><div class="'+(quick?"quick-footer":"d-flex")+'" style="justify-content:flex-end;margin-top:16px"><button type="button" id="cancelProduct">取消</button><button type="submit" id="saveProduct" class="primary" disabled>保存商品证据</button></div></form>';
- const body=$("drawer").querySelector(".dbody");body.append(formBox);
+   (embedded?'</div>':'')+'</div><details id="productExtra" class="capture-extra" '+(embedded?'hidden':'')+'><summary>其他信息（选填）</summary><div class="formgrid">'+input("unit","规格 / 计价单位","",{placeholder:"例如 1 件、1 套、100 个"})+input("moq","起订量（选填）","",{placeholder:"例如 100 件起批"})+input("url","商品链接","",{full:true,placeholder:"可选"})+input("note","其他价格条件","",{full:true,area:true,placeholder:"运费、优惠券、数量阶梯、颜色规格等"})+
+   '</div>'+input("ocr","识别原文（可编辑）","",{full:true,area:true})+'</details><div '+(embedded?'hidden':'')+' class="'+(quick?"quick-footer":"d-flex")+'" style="justify-content:flex-end;margin-top:16px"><button type="button" id="cancelProduct">取消</button><button type="'+(embedded?"button":"submit")+'" id="saveProduct" class="primary" disabled>保存商品证据</button></div></'+(embedded?'div':'form')+'>';
+ const body=host||$("drawer").querySelector(".dbody");body.append(formBox);
  const form=$("productForm"),file=$("productFile"),upload=$("productUpload"),preview=$("productPreview"),status=$("ocrStatus"),retry=$("retryOCR"),save=$("saveProduct");
- let image="",filename="",task=0,busy=false;
- const still=()=>document.contains(form)&&(quick||current?.id===recordId);
- const field=k=>form.elements.namedItem(k);
- function showPreview(){preview.innerHTML='<img src="'+safe(image)+'" alt="已上传截图"><div><b>'+safe(filename||"已保存截图")+'</b><span class="small muted">截图已读取 · 可保存</span></div>';preview.className="product-preview";save.disabled=false;retry.disabled=false}
+ let image="",filename="",task=0,busy=false,reading=false;
+ const still=()=>document.contains(form)&&(embedded||quick||current?.id===recordId);
+ if(embedded){form.querySelectorAll("[name]").forEach(el=>el.name="product_"+el.name);form.querySelectorAll("[id^=f_]").forEach(el=>el.id="p_"+el.id.slice(2));form.querySelectorAll("label[for^=f_]").forEach(el=>el.htmlFor="p_"+el.htmlFor.slice(2));}
+ const field=k=>embedded?form.querySelector('[name="product_'+k+'"]'):form.elements.namedItem(k);
+ const getProduct=()=>image?{...Object.fromEntries(productFields.filter(k=>field(k)).map(k=>[k,field(k).value])),image,filename}:null;
+ function reveal(){if(embedded){["ocrStatus","ocrCandidates","retryOCR","captureProductFields","productExtra","removeCaptureImage"].forEach(id=>$(id).hidden=!image);}}
+ if(embedded){$("removeCaptureImage").onclick=()=>{task++;busy=false;reading=false;image="";filename="";preview.innerHTML="";preview.className="preview-hidden";file.value="";productFields.forEach(k=>{const el=field(k);if(el)el.value=el.tagName==="SELECT"?el.options[0].value:""});$("ocrCandidates").innerHTML="";reveal();drawerDirty=true};}
+
+ function showPreview(){preview.innerHTML='<img src="'+safe(image)+'" alt="已上传截图"><div><b>'+safe(filename||"已保存截图")+'</b><span class="small muted">截图已读取 · 可先保存，稍后校对</span></div>';preview.className="product-preview";save.disabled=false;retry.disabled=false;reveal()}
  if(existing){image=existing.image||"";filename=existing.filename||"";productFields.forEach(k=>{if(field(k)&&existing[k]!==undefined)field(k).value=existing[k]});if(image){showPreview();status.textContent="可编辑识别结果，或重新识别原图。"}}
  if(quick){$("captureDestination").onchange=()=>{$("quickMarket").hidden=!!$("captureDestination").value;drawerDirty=true}}
  function showCandidates(text){const choices=pricesFromText(text,field("platform").value),box=$("ocrCandidates");box.innerHTML=choices.length?'<div class="small muted" style="margin-bottom:6px">检测到 '+choices.length+' 个价格候选 · 请选取对应价格</div>'+choices.map((c,i)=>'<button type="button" class="price-candidate" data-price-index="'+i+'">'+safe(c.label)+" · "+safe(c.currency)+'</button>').join(""):'<span class="small muted">没有发现明确带货币符号的价格，可以手动填写。</span>';box.querySelectorAll("[data-price-index]").forEach(b=>b.onclick=()=>{const c=choices[Number(b.dataset.priceIndex)];field("price").value=c.price;field("currency").value=c.currency;drawerDirty=true});if(choices.length===1&&!field("price").value){field("price").value=choices[0].price;field("currency").value=choices[0].currency;}}
  async function recognize(){
   if(!image||busy)return;const own=++task;busy=true;retry.disabled=true;status.textContent="正在加载识别引擎，首次需要下载语言模型…";let worker;
   try{const lib=await loadOCR();if(!still()||own!==task)return;worker=await lib.createWorker(["chi_sim","eng"],1,{logger:m=>{if(still()&&own===task&&m.status==="recognizing text")status.textContent="正在识别截图 "+Math.round((m.progress||0)*100)+"%…";}});const result=await worker.recognize(image);if(!still()||own!==task)return;const text=result.data.text||"";field("ocr").value=text;const extracted=keywordsFromText(text);
-   if(field("platform").value==="待确认"){const m=[["1688",/1688\.com|阿里巴巴/i],["亚马逊",/\bamazon\b|亚马逊/i],["小红书",/小红书|xiaohongshu/i],["淘宝",/淘宝|taobao/i],["天猫",/天猫|tmall/i],["京东",/京东|jd\.com/i],["拼多多",/拼多多/i],["抖音",/抖音/i]].find(pair=>pair[1].test(text));if(m){field("platform").value=m[0];if(m[0]==="1688")field("kind").value="进货价";}}if(!field("name").value)field("name").value=extracted.name;if(!field("keywords").value)field("keywords").value=extracted.keywords;showCandidates(text);status.textContent=text.trim()?"已提取候选关键词与价格，请核对商品规格及价格。":"未识别到文字，请补充商品信息或重新上传清晰截图。";drawerDirty=true;
+   if(field("platform").value==="待确认"){const m=[["1688",/1688\.com|阿里巴巴/i],["亚马逊",/\bamazon\b|亚马逊/i],["小红书",/小红书|xiaohongshu/i],["淘宝",/淘宝|taobao/i],["天猫",/天猫|tmall/i],["京东",/京东|jd\.com/i],["拼多多",/拼多多/i],["抖音",/抖音/i]].find(pair=>pair[1].test(text));if(m){field("platform").value=m[0];if(m[0]==="1688")field("kind").value="进货价";}}if(!field("name").value)field("name").value=extracted.name;if(!field("keywords").value)field("keywords").value=extracted.keywords;if(embedded&&!$("f_title").value.trim()&&extracted.name)$("f_title").value=extracted.name;showCandidates(text);status.textContent=text.trim()?"已提取候选关键词与价格，请核对商品规格及价格。":"未识别到文字，请补充商品信息或重新上传清晰截图。";drawerDirty=true;
   }catch(e){if(still()&&own===task)status.textContent="识别暂不可用："+e.message+"。你可以继续手动填写并保存。"}finally{if(worker)try{await worker.terminate()}catch{}if(still()&&own===task){busy=false;retry.disabled=false}}
  }
  async function attach(f){
-  if(!f)return;if(busy){status.textContent="正在识别上一张，完成后可更换图片。";return}
-  try{image=await compressScreenshot(f);if(!still())return;filename=f.name;showPreview();drawerDirty=true;void recognize()}catch(e){status.textContent=e.message}
+  if(!f||reading)return;if(busy){status.textContent="正在识别上一张，完成后可更换图片。";return}
+  reading=true;status.hidden=false;status.textContent="正在读取截图…";try{image=await compressScreenshot(f);if(!still())return;filename=f.name;showPreview();drawerDirty=true;void recognize()}catch(e){status.textContent=e.message}finally{reading=false}
  }
  $("pickProduct").onclick=()=>file.click();file.onchange=()=>attach(file.files[0]);upload.addEventListener("dragover",e=>{e.preventDefault();upload.classList.add("drag")});upload.addEventListener("dragleave",()=>upload.classList.remove("drag"));upload.addEventListener("drop",e=>{e.preventDefault();upload.classList.remove("drag");attach(e.dataTransfer.files[0])});form.addEventListener("paste",e=>{const f=[...e.clipboardData?.items||[]].find(i=>i.type.startsWith("image/"))?.getAsFile();if(f){e.preventDefault();attach(f)}});
  retry.onclick=recognize;form.addEventListener("input",()=>drawerDirty=true);field("ocr").addEventListener("change",()=>showCandidates(field("ocr").value));field("platform").addEventListener("change",()=>{if(field("platform").value==="1688")field("kind").value="进货价";if(field("ocr").value)showCandidates(field("ocr").value)});
+ if(embedded){return {getProduct,loading:()=>reading,attach,stop:()=>{task++;busy=false}}}
  $("cancelProduct").onclick=()=>{if(drawerDirty&&!confirm("放弃未保存的截图？"))return;task++;drawerDirty=false;if(quick)closeDrawer(true);else renderDetail()};
  form.onsubmit=async e=>{e.preventDefault();if(!image||!still()||save.disabled)return;save.disabled=true;try{let p=Object.fromEntries(new FormData(form));const product={...p,image,filename};
     if(quick){const dest=$("captureDestination").value;let saved;
@@ -294,5 +310,5 @@ function addProduct({quick=false,existing=null}={}){
 }
 
 let timer;function toast(s){clearTimeout(timer);$("toast").textContent=s;$("toast").classList.remove("hidden");timer=setTimeout(()=>$("toast").classList.add("hidden"),3500)}
-load().then(()=>{if(new URLSearchParams(location.search).get("capture")==="1")openQuickCapture()});
+load().then(()=>{if(new URLSearchParams(location.search).get("capture")==="1")openNew()});
 </script></body></html>
