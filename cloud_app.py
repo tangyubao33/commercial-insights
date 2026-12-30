@@ -6,10 +6,10 @@ from urllib.parse import urlsplit
 from flask import Flask, request, jsonify, Response, send_file
 from psycopg import connect
 from psycopg.types.json import Jsonb
-from server import FIELDS, STAGES, DECISIONS, string, now, update
+from server import FIELDS, STAGES, DECISIONS, string, now, update, valid_image
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 6_000_000
+app.config["MAX_CONTENT_LENGTH"] = 50_000_000
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
 PASSWORD = os.environ.get("APP_PASSWORD", "")
 USERNAME = os.environ.get("APP_USERNAME", "insights")
@@ -54,7 +54,7 @@ def security_headers(response):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     return response
 
 @app.get("/health")
@@ -79,7 +79,7 @@ def make_record(p):
     return normalize_market({
         "id":"O-"+datetime.now(timezone.utc).strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),
         "created_at":now(),"updated_at":now(),"revision":1,"stage":"discovered",
-        **{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[]
+        **{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[]
     })
 
 def write(conn,r):
@@ -137,6 +137,8 @@ def validate_record(r):
     for key in ("research","validation","decisions"):
         if not isinstance(r.get(key),list) or any(not isinstance(e,dict) for e in r[key]):
             raise ValueError("研究历史无效")
+    if "products" in r and (not isinstance(r["products"],list) or any(not isinstance(x,dict) or not isinstance(x.get("id"),str) or (x.get("image") and not valid_image(x["image"])) for x in r["products"])):
+        raise ValueError("商品截图数据无效")
     return normalize_market(r)
 
 @app.post("/api/import")
@@ -150,6 +152,12 @@ def import_records():
         for r in incoming:
             old=fetch(conn,r["id"],True)
             if not old or r["revision"]>old["revision"]:
+                if old:
+                    if "products" not in r:r["products"]=old.get("products",[])
+                    for item in r["products"]:
+                        if not valid_image(item.get("image")):
+                            previous=next((x for x in old.get("products",[]) if x.get("id")==item.get("id")),None)
+                            if previous and valid_image(previous.get("image")):item["image"]=previous["image"]
                 write(conn,r)
                 count+=1
     return jsonify(imported=count)
