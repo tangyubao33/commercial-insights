@@ -38,6 +38,35 @@ def product_entry(p):
     if out["kind"] not in ("终端售价","进货价") or not out["platform"]:
         raise ValueError("请选择价格类型和平台")
     return out
+def capture_identity(p):
+    """Stable IDs shared by the native outbox, JSON export and API retries."""
+    value=p.get("client_capture_id")
+    if value is None: return None
+    try:
+        capture=str(uuid.UUID(str(value))).lower()
+        created=datetime.fromisoformat(str(p.get("captured_at","")).replace("Z","+00:00"))
+        if created.tzinfo is None: raise ValueError()
+        created=created.astimezone(timezone.utc)
+    except (ValueError,TypeError):
+        raise ValueError("采集编号或时间无效")
+    ident="O-"+created.strftime("%Y%m%d")+"-"+capture.replace("-","")[:6].upper()
+    return capture,ident,created.isoformat()
+
+def make_record(p):
+    if not isinstance(p,dict) or not string(p.get("title")): raise ValueError("请填写需求名称")
+    identity=capture_identity(p)
+    stamp=now()
+    r={"id":identity[1] if identity else "O-"+datetime.now(timezone.utc).strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),
+       "created_at":identity[2] if identity else stamp,"updated_at":stamp,"revision":1,"stage":"discovered",
+       **{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[]}
+    r["market"]=r["market"] if r["market"] in ("国内","国外") else "待判断"
+    if identity:r["client_capture_id"]=identity[0]
+    if p.get("product"):
+        item=product_entry(p["product"])
+        if identity:item.update(id=identity[0].replace("-","")[:10],created_at=identity[2])
+        r["products"].append(item)
+    return r
+
 def shortcut_capture(p):
     """Normalize text extracted on an iPhone; ambiguous prices remain undecided."""
     text=string(p.get("ocr"))[:30000]
@@ -140,10 +169,11 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 records=read()
                 if self.command=="POST" and path=="/api/records":
-                    title=string(p.get("title"))
-                    if not title:raise ValueError("请填写需求名称。")
-                    r={"id":"O-"+datetime.now().strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),"created_at":now(),"updated_at":now(),"revision":1,"stage":"discovered",**{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[]}
-                    if p.get("product"):r["products"].append(product_entry(p["product"]))
+                    r=make_record(p)
+                    duplicate=next((x for x in records if x["id"]==r["id"] or r.get("client_capture_id") and x.get("client_capture_id")==r["client_capture_id"]),None)
+                    if duplicate:
+                        if r.get("client_capture_id") and duplicate.get("client_capture_id")==r["client_capture_id"]:return self.reply(200,duplicate)
+                        raise RuntimeError("需求编号冲突，请重新采集。")
                     records.insert(0,r);save(records);return self.reply(201,r)
                 if self.command=="PATCH" and path.startswith("/api/records/"):
                     r=next((r for r in records if r["id"]==path.split("/")[-1]),None)

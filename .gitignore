@@ -4,3 +4,7 @@ data/
 *.json.backup
 __pycache__/
 .venv/
+
+ios/**/xcuserdata/
+ios/**/DerivedData/
+*.xcuserstate

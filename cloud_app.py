@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from flask import Flask, request, jsonify, Response, send_file
 from psycopg import connect
 from psycopg.types.json import Jsonb
-from server import FIELDS, STAGES, DECISIONS, string, now, update, valid_image, product_entry, shortcut_capture
+from server import FIELDS, STAGES, DECISIONS, string, now, update, valid_image, product_entry, shortcut_capture, make_record, capture_identity
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 50_000_000
@@ -54,7 +54,7 @@ def security_headers(response):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; worker-src 'self' blob: https://cdn.jsdelivr.net; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com https://unpkg.com; worker-src 'self' blob: https://cdn.jsdelivr.net https://unpkg.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     return response
 
 @app.get("/health")
@@ -74,14 +74,6 @@ def normalize_market(r):
     r["market"] = r.get("market") if r.get("market") in ("国内", "国外") else "待判断"
     return r
 
-def make_record(p):
-    if not string(p.get("title")): raise ValueError("请填写需求名称")
-    return normalize_market({
-        "id":"O-"+datetime.now(timezone.utc).strftime("%Y%m%d")+"-"+uuid.uuid4().hex[:6].upper(),
-        "created_at":now(),"updated_at":now(),"revision":1,"stage":"discovered",
-        **{k:string(p.get(k)) for k in FIELDS},"research":[],"validation":[],"decisions":[],"products":[product_entry(p["product"])] if p.get("product") else []
-    })
-
 def write(conn,r):
     conn.execute("""INSERT INTO commercial_insights_records(id,record,revision,updated_at)
         VALUES (%s,%s,%s,%s)
@@ -93,6 +85,10 @@ def fetch(conn,ident,lock=False):
     sql="SELECT record FROM commercial_insights_records WHERE id=%s" + (" FOR UPDATE" if lock else "")
     row=conn.execute(sql,(ident,)).fetchone()
     return row[0] if row else None
+
+@app.get("/api/session")
+def session_info():
+    return jsonify(service="commercial-insights",native_capture=1)
 
 @app.get("/api/records")
 def all_records():
@@ -109,7 +105,15 @@ def get_record(ident):
 @app.post("/api/records")
 def create():
     r=make_record(payload())
-    with db() as conn: write(conn,r)
+    with db() as conn:
+        # Use both stable ID and capture UUID; retries never replace research/validation history.
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))",(r["id"],))
+        existing=fetch(conn,r["id"],True)
+        if existing:
+            if r.get("client_capture_id") and existing.get("client_capture_id")==r["client_capture_id"]:
+                return jsonify(normalize_market(existing)),200
+            return jsonify(error="需求编号冲突，请重新采集。"),409
+        write(conn,r)
     return jsonify(r),201
 
 @app.post("/api/capture")
@@ -147,6 +151,10 @@ def validate_record(r):
             raise ValueError("研究历史无效")
     if "products" in r and (not isinstance(r["products"],list) or any(not isinstance(x,dict) or not isinstance(x.get("id"),str) or (x.get("image") and not valid_image(x["image"])) for x in r["products"])):
         raise ValueError("商品截图数据无效")
+    if r.get("client_capture_id"):
+        identity=capture_identity({"client_capture_id":r["client_capture_id"],"captured_at":r["created_at"]})
+        if identity[1]!=r["id"]:raise ValueError("原生采集编号不匹配")
+        r["client_capture_id"]=identity[0]
     return normalize_market(r)
 
 @app.post("/api/import")
@@ -158,9 +166,12 @@ def import_records():
     count=0
     with db() as conn:
         for r in incoming:
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))",(r["id"],))
             old=fetch(conn,r["id"],True)
             if not old or r["revision"]>old["revision"]:
                 if old:
+                    if old.get("client_capture_id") and r.get("client_capture_id") not in (None,old["client_capture_id"]):raise ValueError("原生采集编号冲突")
+                    if old.get("client_capture_id"):r["client_capture_id"]=old["client_capture_id"]
                     if "products" not in r:r["products"]=old.get("products",[])
                     for item in r["products"]:
                         if not valid_image(item.get("image")):
