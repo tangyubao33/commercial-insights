@@ -49,6 +49,103 @@
 #captureEvidence .capture-extra{margin-top:12px}
 #captureEvidence .product-form .formgrid{gap:10px}
 @media(max-width:480px){#captureEvidence .product-fields{grid-template-columns:1fr}#captureEvidence .product-fields .full{grid-column:1/-1}}
+
+/* Touch-first workspace and image crop sheet */
+.crop-overlay{position:fixed;inset:0;z-index:40;background:#111c;display:grid;place-items:center;padding:18px}
+.crop-sheet{width:min(600px,100%);height:min(800px,100%);max-height:calc(100dvh - 36px);display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:16px;color:var(--ink)}
+.crop-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);flex:none}
+.crop-header h2{font-size:17px;margin:0}.crop-header button{min-width:40px;min-height:40px}
+.crop-stage{flex:1;min-height:0;display:grid;place-items:center;padding:18px;background:#252525;overflow:hidden}
+.crop-wrap{position:relative;overflow:hidden;touch-action:none;user-select:none;flex:none}
+.crop-wrap>img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+.crop-frame{position:absolute;box-shadow:0 0 0 9999px #0009;border:2px solid white;touch-action:none;cursor:move;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+.crop-frame:before,.crop-frame:after{content:"";position:absolute;pointer-events:none;inset:0}
+.crop-frame:before{left:33.333%;right:33.333%;border-left:1px solid #ffffff70;border-right:1px solid #ffffff70}
+.crop-frame:after{top:33.333%;bottom:33.333%;border-top:1px solid #ffffff70;border-bottom:1px solid #ffffff70}
+.crop-handle{position:absolute;width:26px;height:26px;background:transparent;border:0;padding:0;touch-action:none;z-index:2}
+.crop-handle:before{content:"";position:absolute;inset:6px;border:3px solid white;box-shadow:0 0 3px #0008;border-radius:3px}
+.crop-handle[data-edge=tl]{top:0;left:0;cursor:nwse-resize}.crop-handle[data-edge=tr]{top:0;right:0;cursor:nesw-resize}.crop-handle[data-edge=bl]{bottom:0;left:0;cursor:nesw-resize}.crop-handle[data-edge=br]{bottom:0;right:0;cursor:nwse-resize}
+.crop-handle[data-edge=t]{top:0;left:50%;transform:translateX(-50%);cursor:ns-resize}.crop-handle[data-edge=b]{bottom:0;left:50%;transform:translateX(-50%);cursor:ns-resize}
+.crop-handle[data-edge=l]{left:0;top:50%;transform:translateY(-50%);cursor:ew-resize}.crop-handle[data-edge=r]{right:0;top:50%;transform:translateY(-50%);cursor:ew-resize}
+.crop-handle[data-edge=t]:before,.crop-handle[data-edge=b]:before{inset:8px 3px}.crop-handle[data-edge=l]:before,.crop-handle[data-edge=r]:before{inset:3px 8px}
+.crop-controls{padding:12px 16px calc(12px + env(safe-area-inset-bottom));flex:none;background:white}
+.crop-controls p{font-size:12px;color:#737373;margin:0 0 10px;text-align:center}
+.crop-actions{display:flex;gap:8px}.crop-actions button{flex:1;min-height:46px;white-space:nowrap}.crop-actions button.primary{flex:1.5}
+.crop-actions button:first-child{flex:0.75}
+.product-image-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.product-image-actions button{min-height:36px}.ocr-status:empty{display:none}
+.product-form button[hidden],.product-image-actions[hidden]{display:none!important}
+.ocr-status{margin-top:5px;min-height:0;color:#696969}.ocr-status[data-state=error]{color:#a53a31}
+.ocr-status[data-state=done]{color:#414141}
+#captureEvidence .upload-zone{align-items:stretch;padding:12px;gap:7px}
+#captureEvidence .upload-zone .upload-hint{font-size:12px;color:#858585;text-align:center}
+#captureEvidence .upload-zone button#pickProduct{min-height:44px;background:#fff}
+@media(max-width:680px){
+ body{font-size:14px;overflow-x:hidden}
+ .shell{min-height:100dvh}
+ .side{border-right:0;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+ .side .brand{font-size:17px;margin:0 0 8px}.side .mark{width:30px;height:30px;border-radius:8px}
+ .side nav{gap:4px;scrollbar-width:none;margin:0 -16px;padding:0 16px 8px}
+ .side nav::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+ .side .nav{font-size:13px;min-height:40px;padding:8px 11px;border-radius:7px;margin:0}
+ .side .nav .count{display:inline;font-size:11px;padding:0;background:transparent;margin-left:3px;color:#777}
+ main{padding:16px 14px 22px;margin:0;min-width:0}
+ .top{margin:0 0 14px;align-items:center;flex-wrap:nowrap;gap:8px}
+ .top h1{font-size:23px;line-height:1.3;margin:0;white-space:nowrap}
+ .top p,.stats{display:none}
+ .actions{width:auto;flex:none;gap:6px}.actions button{min-height:44px;font-size:13px;padding:8px 12px}
+ .actions button:first-child{display:none}
+ .toolbar{padding:12px;gap:10px;align-items:start}.toolbar h2{font-size:15px;margin:0}
+ .filters{width:100%;gap:6px;display:grid;grid-template-columns:1fr 1fr}.filters input{width:100%;grid-column:1/-1}
+ .filters select{width:100%!important;min-width:0;font-size:14px}.filters .input{min-height:40px}
+ .tablewrap{overflow:visible}.tablewrap table,.tablewrap tbody{display:block;width:100%}.tablewrap thead{display:none}
+ .tablewrap tr.record{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 9px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
+ .tablewrap tr.record:first-child{border-top:0}
+ .tablewrap tr.record td{padding:0;border:0;min-width:0}.tablewrap td:nth-child(3){grid-column:1;grid-row:2;font-size:12px;color:#888}
+ .tablewrap td:nth-child(4){display:none}.tablewrap td:nth-child(5){grid-column:2;grid-row:2;font-size:11px;color:#888;text-align:right}
+ .tablewrap .rtitle{font-size:15px;overflow-wrap:anywhere}.tablewrap .sub{max-width:100%;color:#888;font-size:11px}
+ .empty{padding:40px 16px 46px}.empty .graphic{width:52px;height:52px;margin-bottom:12px}.empty p{display:none}.empty h3{font-size:16px;margin:8px 0 18px}
+ .mobile-tools{font-size:12px;color:#888;margin-top:11px}
+ .overlay{height:100dvh;overflow:hidden;align-items:stretch}
+ .drawer,.drawer:has(.capture-progress){width:100%;height:100%;overflow:hidden;min-height:0}
+ .dhead{position:relative;flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;align-items:center;gap:8px}.dhead h2{font-size:18px;margin:0;overflow-wrap:anywhere}
+ .dhead small{color:#898989;font-size:11px}.drawer:has(.capture-progress) .dhead small{display:none}
+ .dhead button{min-height:44px;min-width:44px;padding:0}
+ .dbody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 24px;-webkit-overflow-scrolling:touch}
+ .capture-progress{flex:none;padding:9px 16px;gap:4px;background:white}
+ .capture-step{min-height:42px;justify-content:center;gap:5px}.capture-num{width:22px;height:22px}.capture-step-label{font-size:12px}
+ .capture-heading,.capture-intro,.capture-hint,.market-field small,.capture-panel .field small{display:none}
+ .capture-panel .formgrid{gap:14px}.capture-panel .input{font-size:16px;min-height:44px;padding:10px 12px}
+ .capture-panel .field label,.market-field legend{font-size:13px;font-weight:600}
+ .capture-panel .capture-raw textarea{min-height:78px}.capture-panel textarea.input{min-height:88px}
+ .market-options span{padding:11px 5px}
+ .dfoot{flex:none;position:relative;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:8px}
+ .dfoot button{min-height:44px;font-size:13px}
+ .capture-footer{flex-wrap:nowrap;align-items:center;justify-content:space-between}
+ .capture-footer .capture-controls{flex:1;display:flex;flex-wrap:nowrap;gap:8px;margin:0}
+ .capture-footer #captureSave{background:var(--primary);color:white;border-color:var(--primary);flex:1}
+ .capture-footer #captureNext{background:#fff;color:var(--primary);border-color:var(--line);flex:0.8}
+ .capture-footer #captureNext.hidden{display:none!important}
+ .capture-footer #captureBack{border:0;color:#777;min-width:50px}
+ #captureEvidence .product-form .formgrid{gap:9px}
+ #captureEvidence .product-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ #captureEvidence .product-fields .full{grid-column:1/-1}
+ #captureEvidence .product-fields .field label{font-size:12px}
+ #captureEvidence .capture-extra{padding:10px 12px}
+ #captureEvidence .product-preview img{max-width:94px;max-height:100px}
+ .product-image-actions button{min-height:40px;padding:7px 10px}
+ .product-preview{gap:8px}.product-preview b{font-size:12px;overflow-wrap:anywhere}
+ .tabs{gap:13px;margin-bottom:12px;scrollbar-width:none}.tabs button{white-space:nowrap;min-height:44px}
+ .product-card{gap:8px;padding:10px}.product-image{min-height:100px}
+ .product-summary{gap:8px}.product-summary>div{padding:10px}.product-summary b{font-size:24px}
+ .product-group h3{margin:14px 0 9px}.notice{font-size:12px;padding:10px}
+ .crop-overlay{padding:0;align-items:stretch}
+ .crop-sheet{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+ .crop-header{padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+ .crop-stage{padding:10px}
+ .crop-handle{width:31px;height:31px}
+ .crop-controls{padding:11px 12px calc(11px + env(safe-area-inset-bottom))}
+}
 </style></head>
 <body><div class="shell"><aside class="side"><div class="brand"><div class="mark">↗</div>商业洞察</div><div class="navcaption">研究工作台</div><nav id="nav"></nav><div class="sidebottom"><div><span class="dot" id="connection"></span><span id="connectionText">本地记录库</span></div><p id="storageHelp">浏览器数据库保存（含截图）。换设备前请导出备份；清除站点数据会丢失记录。</p><button onclick="exportAll()">↓ 导出记录库 JSON</button><button onclick="document.getElementById('importFile').click()">↑ 导入 / 合并记录库</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importRecords(this)"></div></aside><main><div class="top"><div><h1 id="pageTitle">全部需求</h1><p id="pageSub">从真实信号到经过验证的商业机会。</p></div><div class="actions"><button onclick="load()">↻ 刷新</button><button class="primary" onclick="openNew()">＋ 新建需求</button></div></div><div class="stats" id="stats"></div><div class="box"><div class="toolbar"><h2 id="listTitle">需求记录库</h2><div class="filters"><input class="input" id="search" placeholder="搜索需求、场景或编号" oninput="renderList()"><select class="input" style="width:auto" id="marketFilter" onchange="renderList()" aria-label="市场范围"><option value="">全部市场</option><option>国内</option><option>国外</option><option>待判断</option></select><select class="input" style="width:auto" id="sort" onchange="renderList()"><option value="updated">最近更新</option><option value="created">最近创建</option></select></div></div><div id="list"></div></div><details class="mobile-tools"><summary>记录库备份与同步</summary><p id="mobileStorageHelp">当前设备保存，请定期导出。</p><button onclick="exportAll()">导出记录库</button> <button onclick="document.getElementById('importFile').click()">导入记录库</button></details></main></div><div id="modal" class="overlay hidden" onclick="if(event.target===this)closeDrawer()"><section class="drawer" id="drawer" role="dialog" aria-modal="true"></section></div><div id="toast" class="toast hidden"></div>
 <script>
@@ -105,17 +202,17 @@ function render(){let views=["all",...Object.keys(stageNames)];$("nav").innerHTM
 function renderList(){let q=$("search").value.toLowerCase().trim(), market=$("marketFilter").value, arr=records.filter(r=>(view==="all"||r.stage===view)&&(!market||marketLabel(r)===market)&&(!q||[r.title,r.id,r.problem,r.scenario,r.category,r.audience,r.raw,marketLabel(r),r.market_region].join(" ").toLowerCase().includes(q))).sort((a,b)=>b[$("sort").value+"_at"].localeCompare(a[$("sort").value+"_at"]));if(!arr.length){$("list").innerHTML='<div class="empty"><div class="graphic">'+icon(view==="all"?"discovered":view).replace("<svg","<svg width=\"36\" height=\"36\"")+'</div><h3>'+(q||market?"未找到匹配的需求":view==="all"?"开始记录第一个需求":"目前没有此阶段的需求")+'</h3><p>'+(q||market?"试试其他关键词或市场。":view==="all"?"观察到一个真实问题，就把它记录下来。":"从需求详情更新研究阶段。")+'</p>'+(view==="all"&&!q&&!market?'<button class="primary" onclick="openNew()">＋ 新建需求</button>':'')+'</div>';return}
 $("list").innerHTML='<div class="tablewrap"><table><thead><tr><th>需求 / 编号</th><th>阶段</th><th>研究记录</th><th>下一步</th><th>更新时间</th></tr></thead><tbody>'+arr.map(r=>'<tr class="record" tabindex="0" role="button" onclick="openDetail(\''+safe(r.id)+'\')" onkeydown="if(event.key===\'Enter\')openDetail(\''+safe(r.id)+'\')"><td><span class="rtitle">'+safe(r.title)+' <span class="pill market-'+(marketLabel(r)==='国内'?'domestic':marketLabel(r)==='国外'?'overseas':'unknown')+'">'+safe(marketLabel(r))+'</span></span><span class="sub">'+safe(r.category||"未分类")+' · '+safe(r.id)+'</span></td><td><span class="pill '+safe(r.stage)+'">'+stageNames[r.stage]+'</span></td><td class="nowrap">'+r.research.length+' 轮 · '+r.validation.length+' 次验证</td><td><span class="sub">'+safe(r.next_action||r.decisions.slice(-1)[0]?.outcome||"未设置")+'</span></td><td class="nowrap muted">'+format(r.updated_at)+'</td></tr>').join("")+'</tbody></table></div>'}
 const input=(name,label,value="",opts={})=>'<div class="field '+(opts.full?"full":"")+'"><label for="f_'+name+'">'+label+(opts.required?" *":"")+'</label>'+(opts.area?'<textarea class="input" id="f_'+name+'" name="'+name+'" placeholder="'+safe(opts.placeholder||"")+'" '+(opts.required?"required":"")+'>'+safe(value)+'</textarea>':'<input class="input" id="f_'+name+'" name="'+name+'" value="'+safe(value)+'" placeholder="'+safe(opts.placeholder||"")+'" '+(opts.required?"required":"")+'>')+(opts.help?'<small>'+safe(opts.help)+'</small>':"")+'</div>';
-const select=(name,label,options,value)=>'<div class="field"><label>'+label+'</label><select class="input" name="'+name+'">'+options.map(v=>'<option '+(v===value?"selected":"")+'>'+safe(v)+'</option>').join("")+'</select></div>';
+const select=(name,label,options,value)=>'<div class="field"><label for="f_'+name+'">'+label+'</label><select class="input" id="f_'+name+'" name="'+name+'">'+options.map(v=>'<option '+(v===value?"selected":"")+'>'+safe(v)+'</option>').join("")+'</select></div>';
 const captureSteps=[
- {label:"记录信号",title:"你发现了什么？",intro:"记下最值得注意的一条信号。只填一个标题或上传一张截图，就可以先保存。"},
- {label:"补充证据",title:"在什么情况下发生？",intro:"补充来源和使用场景，方便以后找到原始证据。全部选填。"},
- {label:"形成假设",title:"值得进一步了解什么？",intro:"先提出问题，不必急于给出答案。全部选填，以后也可以补充。"}
+ {label:"记录信号",title:"你发现了什么？",intro:"填写标题或上传截图即可保存。"},
+ {label:"补充证据",title:"在什么情况下发生？",intro:"补充来源、用户与场景（选填）。"},
+ {label:"形成假设",title:"值得进一步了解什么？",intro:"记录待验证的假设（选填）。"}
 ];
 function marketField(r={}){
  return '<fieldset class="market-field field full"><legend>目标市场</legend><div class="market-options" role="radiogroup" aria-label="目标市场">'+["国内","国外","待判断"].map(x=>'<label class="market-option"><input type="radio" name="market" value="'+x+'" '+(marketLabel(r)===x?"checked":"")+'><span>'+x+'</span></label>').join("")+'</div><small>按需求发生的市场选择，后续研究会以此为范围。</small></fieldset>';
 }
 function captureFields(r={},includeEvidence=false){
- const first=input("title","需求标题",r.title,{required:!includeEvidence,full:true,placeholder:"例如：夫妻共同核对家庭账单"})+marketField(r)+(includeEvidence?'<div id="captureEvidence"></div>':"")+'<div class="capture-raw" style="grid-column:1/-1">'+input("raw","原始信号（选填）",r.raw,{full:true,area:true,placeholder:"看到了什么？用户说了什么，或做了什么？",help:"保留原话或真实行为，不用总结成产品方案。"})+'</div>';
+ const first=(includeEvidence?'<div id="captureEvidence"></div>':"")+input("title","需求标题",r.title,{required:!includeEvidence,full:true,placeholder:"输入需求，或从截图提取"})+marketField(r)+'<div class="capture-raw" style="grid-column:1/-1">'+input("raw","原始信号（选填）",r.raw,{full:true,area:true,placeholder:"记录用户行为、原话或观察",help:"保留原话或真实行为，不用总结成产品方案。"})+'</div>';
  const context=input("source","信息来源",r.source,{placeholder:"小红书、Reddit、访谈、生活观察"})+input("url","原始链接",r.url,{placeholder:"粘贴帖子或评论链接"})+input("audience","目标人群",r.audience,{placeholder:"谁遇到了这个问题？"})+input("category","领域 / 标签",r.category,{placeholder:"家居、家庭财务、海外消费等"})+input("market_region","具体国家 / 地区（选填）",r.market_region,{full:true,placeholder:"例如：中国大陆、美国、日本、欧洲"})+input("scenario","发生场景",r.scenario,{full:true,area:true,placeholder:"在什么时间、场合或任务中发生？"});
  const extra=input("frequency","发生频率",r.frequency,{placeholder:"每周 / 偶尔 / 未知"})+input("cost","付出成本",r.cost,{placeholder:"时间、金钱、精力"})+input("workaround","现在怎么解决",r.workaround,{full:true,area:true,placeholder:"已有工具、手动替代、自制方案等"});
  const last=input("problem","我认为存在的问题",r.problem,{full:true,area:true,placeholder:"用户想完成什么？遇到了哪些阻碍？"})+input("hypothesis","可能的需求假设",r.hypothesis,{full:true,area:true,placeholder:"用户可能需要……（暂时不用确定）"})+input("next_action","下一步研究问题",r.next_action,{full:true,placeholder:"例如：有多少人遇到类似问题？是否已经为此付费？"});
@@ -127,13 +224,13 @@ function captureFields(r={},includeEvidence=false){
 }
 function showDrawer(html){$("drawer").classList.remove("quick-capture");$("drawer").innerHTML=html;$("modal").classList.remove("hidden");document.body.style.overflow="hidden";drawerDirty=false}
 function closeDrawer(force=false){if(!force&&drawerDirty&&!confirm("表单有未保存的内容，确定关闭？"))return;$("modal").classList.add("hidden");document.body.style.overflow="";current=null;drawerDirty=false}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").classList.contains("hidden"))closeDrawer()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cropOverlay")&&!$("modal").classList.contains("hidden"))closeDrawer()});
 function header(title,sub){return '<div class="dhead"><div><h2>'+safe(title)+'</h2><small>'+safe(sub)+'</small></div><button class="ghost" aria-label="关闭" onclick="closeDrawer()">✕</button></div>'}
 function openNew(edit=false){
  let r=edit?current:{},step=0,saving=false;
  const panels=captureFields(r,!edit);
  const progress=captureSteps.map((st,i)=>'<button type="button" class="capture-step" data-step="'+i+'"><span class="capture-num">'+(i+1)+'</span><span class="capture-step-label">'+st.label+'</span></button>').join("");
- showDrawer(header(edit?"编辑需求":"新建需求","分步记录 · 随时保存，稍后补充")+
+ showDrawer(header(edit?"编辑需求":"新建需求","可随时保存")+
  '<form id="capture" style="display:contents" novalidate><div class="capture-progress" aria-label="录入步骤">'+progress+'</div><div class="dbody" id="captureBody"><div class="err" id="formError" role="alert"></div>'+
  captureSteps.map((st,i)=>'<section class="capture-panel" data-panel="'+i+'" '+(i?"hidden":"")+'><h3 class="capture-heading">'+st.title+'</h3><p class="capture-intro">'+st.intro+'</p>'+panels[i]+'</section>').join("")+
  '</div><div class="dfoot capture-footer"><button type="button" id="captureBack">取消</button><div class="capture-controls"><button type="submit" class="capture-save" id="captureSave">先保存</button><button type="button" class="primary" id="captureNext">下一步</button></div></div></form>');
@@ -144,8 +241,8 @@ function openNew(edit=false){
    form.querySelectorAll("[data-step]").forEach((el,i)=>{el.classList.toggle("active",i===step);el.classList.toggle("done",i<step);el.setAttribute("aria-current",i===step?"step":"false");el.querySelector(".capture-num").textContent=i<step?"✓":i+1;});
    back.textContent=step===0?"取消":"上一步";next.classList.toggle("hidden",step===captureSteps.length-1);
    save.classList.toggle("primary",step===captureSteps.length-1);save.textContent=step===captureSteps.length-1?"保存需求":"先保存";
-   $("formError").style.display="none";$("drawer").scrollTop=0;
-   if(focus){const active=form.querySelector("[data-panel]:not([hidden])");active.querySelector("input,textarea")?.focus({preventScroll:true});}
+   $("formError").style.display="none";$("drawer").scrollTop=0;$("captureBody").scrollTop=0;
+   if(focus&&!matchMedia("(max-width:680px)").matches){const active=form.querySelector("[data-panel]:not([hidden])");active.querySelector("input,textarea")?.focus({preventScroll:true});}
  }
  function hasTitle(){
    if(evidence?.loading()){err("截图正在读取，请稍等片刻。");return false}
@@ -236,27 +333,101 @@ function pricesFromText(text,platform=""){
 function keywordsFromText(text){
  const ignored=/^(?:amazon|淘宝|天猫|1688|小红书|京东|搜索|分享|店铺|收藏|立即购买|加入购物车|购物车|客服|首页|返回|全部|详情|评价|推荐|优惠券|领券|已售|销量|包邮|shipping|add to cart|buy now|reviews|ratings|sponsored|prime|delivery|details|product details|price|coupon|free returns)(?:\s|$)/i;
  let lines=(text||"").split(/\n+/).map(x=>x.trim().replace(/\s+/g," ")).filter(x=>x.length>=4&&x.length<=160&&/\p{L}/u.test(x)&&!ignored.test(x)&&!/[¥￥$€£]|(?:\d+\s*(?:元|%|人付款|件已售|条评价))/.test(x));
- lines=lines.filter(x=>!/^(?:[0-9\s:.,\-]+|https?:\/\/)/i.test(x));lines=[...new Set(lines)];
+ lines=lines.filter(x=>!(/^[0-9\s:.,\-]+$/.test(x)||/^https?:\/\//i.test(x)||/^(?:www\.)?(?:amazon|1688|taobao|tmall|jd|xiaohongshu)\.[a-z.]+(?:\/)?$/i.test(x)||/^(?:MOQ|minimum order|起订量|起批量|最小起订量|规格|计价单位|sale price|list price|deal price|shipping|到手价|原价|售价|活动价)\s*[:：]?/i.test(x)));lines=[...new Set(lines)];
  let phrases=lines.slice(0,4);
  // Explicitly extract visible title words/phrases, not inferred image objects.
  return {name:phrases[0]?.slice(0,110)||"",keywords:phrases.map(x=>x.slice(0,65)).join("，")};
 }
+function normalizeOCRText(text){return String(text||"").replace(/(?<=[\u3400-\u9fff])[ \t]+(?=[\u3400-\u9fff])/g,"").replace(/：/g,":").replace(/．/g,".")}
+function detectPlatform(text){
+ const pairs=[["1688",/1688\.com|阿里巴巴|1688\b/i],["亚马逊",/\bamazon\b|亚马逊/i],["小红书",/小红书|xiaohongshu|rednote/i],["淘宝",/淘宝|taobao/i],["天猫",/天猫|tmall/i],["京东",/京东|jd\.com/i],["拼多多",/拼多多/i],["抖音",/抖音/i]];
+ return pairs.find(x=>x[1].test(text))?.[0]||"待确认";
+}
+function extractProductFields(raw,chosenPlatform="待确认"){
+ const text=normalizeOCRText(raw),platform=chosenPlatform==="待确认"?detectPlatform(text):chosenPlatform;
+ const domestic=["淘宝","天猫","1688","小红书","京东","拼多多","抖音"].includes(platform);
+ const region=[["美国","USD",/\bamazon\.com(?:[\s/]|$)/i],["日本","JPY",/\bamazon\.co\.jp\b/i],["英国","GBP",/\bamazon\.co\.uk\b/i],["加拿大","CAD",/\bamazon\.ca\b/i],["澳大利亚","AUD",/\bamazon\.com\.au\b/i],["德国","EUR",/\bamazon\.de\b/i],["法国","EUR",/\bamazon\.fr\b/i]].find(x=>x[2].test(text));
+ const named=keywordsFromText(text),explicitTitle=text.match(/(?:商品名称|商品标题|product name|product title)\s*[:：]\s*([^\n]+)/i)?.[1]?.trim();
+ const lines=text.split(/\n+/).map(x=>x.trim());
+ let candidates=pricesFromText(text,platform);
+ const explicitLine=/到手价|券后价|活动价|现价|销售价|促销价|成交价|当前价|售价|起批价|批发价|deal price|sale price|current price|price now|now price/i;
+ const unwanted=/原价|划线价|市场价|建议零售价|节省|优惠券|运费|邮费|shipping|list price|was price|save|coupon|delivery/i;
+ function contextualCurrency(c){if(c.currency!=="待确认")return c.currency;if(domestic&&/^[¥￥]/.test(c.label))return "CNY";if(region&&(/^[¥￥]/.test(c.label)&&region[1]==="JPY"||/^\$/.test(c.label)&&["USD","CAD","AUD"].includes(region[1])))return region[1];return "待确认";}
+ candidates=candidates.map(c=>({...c,currency:contextualCurrency(c)}));
+ for(const line of lines.filter(x=>explicitLine.test(x)&&!unwanted.test(x))){
+  if(pricesFromText(line,platform).length)continue;
+  const match=line.match(/(?:到手价|券后价|现价|售价|起批价|批发价|sale price|deal price|current price)\s*[:：]?\s*([0-9]+(?:\.[0-9]{1,2})?)(?:\s*[-~至–—]\s*([0-9]+(?:\.[0-9]{1,2})?))?/i);
+  if(match)candidates.push({price:match[1]+(match[2]?"–"+match[2]:""),currency:domestic?"CNY":region?.[1]||"待确认",label:match[0]});
+ }
+ const unique=new Map();for(const c of candidates){const old=unique.get(c.price);if(!old||old.currency==="待确认"&&c.currency!=="待确认")unique.set(c.price,c);else if(old.currency!=="待确认"&&c.currency!=="待确认"&&old.currency!==c.currency)unique.set(c.price+"|"+c.currency,c)}
+ candidates=[...unique.values()].slice(0,20);
+ const likely=candidates.filter(c=>lines.some(line=>explicitLine.test(line)&&!unwanted.test(line)&&pricesFromText(line,platform).some(x=>x.price===c.price))||explicitLine.test(c.label));
+ const clear=candidates.filter(c=>lines.some(line=>!unwanted.test(line)&&pricesFromText(line,platform).some(x=>x.price===c.price)));
+ const price=likely.length===1?likely[0]:candidates.length===1?candidates[0]:clear.length===1?clear[0]:null;
+ const moq=text.match(/(?:起订量|最小起订量|起批量|minimum order(?: quantity)?|MOQ)\s*[:：]?\s*[≥>]?\s*(\d+\s*(?:件|套|个|盒|包|箱|pcs?|pieces?|sets?|units?)?)/i)?.[1]?.trim()||text.match(/(\d+\s*(?:件|套|个|盒|包|箱))\s*(?:起批|起订)/)?.[1]?.trim()||"";
+ const unit=text.match(/(?:元|美元|日元|USD|CNY|JPY|[0-9])\s*\/\s*(件|套|个|盒|包|箱|pcs?|pieces?|sets?|units?)(?=\s|$|[，,。])/i)?.[1]||text.match(/\bper\s+(piece|set|unit|pack|box)\b/i)?.[1]||"";
+ const url=text.match(/https?:\/\/[^\s、，。<>]+/i)?.[0]||"";
+ return {name:explicitTitle||named.name,keywords:named.keywords,platform,kind:platform==="1688"?"进货价":"终端售价",market:domestic&&platform!=="1688"?"国内":region?"国外":"待判断",region:region?.[0]||"",price,candidates,unit,moq,url};
+}
+function timeoutPromise(p,ms,message){let timer;return Promise.race([p,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error(message)),ms))]).finally(()=>clearTimeout(timer))}
 let tesseractPromise;
 function loadOCR(){
  if(globalThis.Tesseract)return Promise.resolve(Tesseract);
- if(!tesseractPromise)tesseractPromise=new Promise((res,rej)=>{const js=document.createElement("script");js.src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js";js.async=true;js.onload=()=>globalThis.Tesseract?res(Tesseract):rej(Error("识别库不可用"));js.onerror=()=>{tesseractPromise=null;js.remove();rej(Error("OCR 组件加载失败，可以手动记录。"))};document.head.append(js)});
+ if(!tesseractPromise)tesseractPromise=new Promise((res,rej)=>{const js=document.createElement("script");js.src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js";js.async=true;js.onload=()=>{if(globalThis.Tesseract)res(Tesseract);else{tesseractPromise=null;rej(Error("识别库不可用"))}};js.onerror=()=>{tesseractPromise=null;js.remove();rej(Error("OCR 组件加载失败，可以手动记录。"))};document.head.append(js)});
  return tesseractPromise;
 }
-async function compressScreenshot(file){
- if(!file||!file.type.startsWith("image/"))throw Error("请选择图片格式。");
- if(file.size>35*1024*1024)throw Error("截图文件超过 35 MB，请先裁剪。");
- const img=new Image(),url=URL.createObjectURL(file);
- try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error("无法读取该图片，请使用 JPG、PNG 或 WebP。"));img.src=url});
-  const canvas=document.createElement("canvas"),long=Math.max(img.width,img.height),scale=Math.min(1,2400/long);canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-  let data=canvas.toDataURL("image/webp",.9);if(data.length>2400000)data=canvas.toDataURL("image/webp",.72);
-  if(!allowedImage(data))throw Error("图片压缩后仍较大，请裁剪商品标题和价格区域。");
-  return data;
- }finally{URL.revokeObjectURL(url)}
+async function decodeScreenshot(file){
+ if(typeof file!=="string"&&(!file||!file.type.startsWith("image/")))throw Error("请选择图片。");
+ if(typeof file!=="string"&&file.size>80*1024*1024)throw Error("图片超过 80 MB，请换一张截图。");
+ const img=new Image(),url=typeof file==="string"?file:URL.createObjectURL(file);
+ try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error("无法读取图片，请选择 JPG、PNG 或 WebP 截图。"));img.src=url});if(!img.naturalWidth||!img.naturalHeight)throw Error("无法读取图片。");return img;}
+ finally{if(typeof file!=="string")URL.revokeObjectURL(url)}
+}
+const fullCrop=()=>({x:0,y:0,w:1,h:1});
+function adjustCrop(start,edge,dx,dy,minX=.06,minY=.06){
+ let l=start.x,t=start.y,r=start.x+start.w,b=start.y+start.h;
+ const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ if(edge==="move"){l=clamp(l+dx,0,1-start.w);t=clamp(t+dy,0,1-start.h);return {x:l,y:t,w:start.w,h:start.h}}
+ if(edge.includes("l"))l=clamp(l+dx,0,r-minX);
+ if(edge.includes("r"))r=clamp(r+dx,l+minX,1);
+ if(edge.includes("t"))t=clamp(t+dy,0,b-minY);
+ if(edge.includes("b"))b=clamp(b+dy,t+minY,1);
+ return {x:l,y:t,w:r-l,h:b-t};
+}
+function chooseScreenshotCrop(img,initial=fullCrop()){
+ return new Promise(resolve=>{
+  const overlay=document.createElement("div");overlay.className="crop-overlay";overlay.id="cropOverlay";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","裁剪截图");
+  overlay.innerHTML='<div class="crop-sheet"><div class="crop-header"><h2>裁剪截图</h2><button type="button" id="cropCancel" aria-label="关闭裁剪">✕</button></div><div class="crop-stage"><div class="crop-wrap"><div class="crop-frame" id="cropFrame">'+["tl","t","tr","l","r","bl","b","br"].map(edge=>'<button type="button" class="crop-handle" data-edge="'+edge+'" aria-label="调整裁剪边界"></button>').join("")+'</div></div></div><div class="crop-controls"><p>拖动边框或四角，保留商品标题和价格</p><div class="crop-actions"><button type="button" id="cropReset">重置</button><button type="button" id="cropFull">使用整图</button><button type="button" class="primary" id="cropApply">裁剪并识别</button></div></div></div>';
+  document.body.append(overlay);const stage=overlay.querySelector(".crop-stage"),wrap=overlay.querySelector(".crop-wrap"),frame=overlay.querySelector(".crop-frame");wrap.prepend(img);
+  let rect={...initial},gesture=null,finished=false;
+  function draw(){frame.style.left=rect.x*100+"%";frame.style.top=rect.y*100+"%";frame.style.width=rect.w*100+"%";frame.style.height=rect.h*100+"%"}
+  function fit(){const inset=20,scale=Math.min((stage.clientWidth-inset)/img.naturalWidth,(stage.clientHeight-inset)/img.naturalHeight,1);wrap.style.width=Math.max(1,Math.floor(img.naturalWidth*scale))+"px";wrap.style.height=Math.max(1,Math.floor(img.naturalHeight*scale))+"px";draw()}
+  const resize=typeof ResizeObserver!=="undefined"?new ResizeObserver(fit):null;if(resize)resize.observe(stage);window.addEventListener("resize",fit);fit();
+  function finish(result){if(finished)return;finished=true;resize?.disconnect();window.removeEventListener("resize",fit);document.removeEventListener("keydown",onKey);overlay.remove();resolve(result)}
+  function onKey(e){if(e.key==="Escape"){e.preventDefault();finish(null)}}
+  document.addEventListener("keydown",onKey);
+  frame.addEventListener("pointerdown",e=>{if(gesture)return;e.preventDefault();const box=wrap.getBoundingClientRect();gesture={pointer:e.pointerId,edge:e.target.closest("[data-edge]")?.dataset.edge||"move",x:e.clientX,y:e.clientY,start:{...rect},width:box.width,height:box.height};frame.setPointerCapture(e.pointerId)});
+  frame.addEventListener("pointermove",e=>{if(!gesture||e.pointerId!==gesture.pointer)return;e.preventDefault();rect=adjustCrop(gesture.start,gesture.edge,(e.clientX-gesture.x)/gesture.width,(e.clientY-gesture.y)/gesture.height,Math.min(.3,24/gesture.width),Math.min(.3,24/gesture.height));draw()});
+  for(const event of ["pointerup","pointercancel","lostpointercapture"])frame.addEventListener(event,()=>gesture=null);
+  frame.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();const n=e.shiftKey?.05:.01,dx=e.key==="ArrowLeft"?-n:e.key==="ArrowRight"?n:0,dy=e.key==="ArrowUp"?-n:e.key==="ArrowDown"?n:0;rect=adjustCrop(rect,e.target.closest("[data-edge]")?.dataset.edge||"move",dx,dy);draw()});
+  $("cropCancel").onclick=()=>finish(null);$("cropReset").onclick=()=>{rect=fullCrop();draw()};$("cropFull").onclick=()=>finish(fullCrop());$("cropApply").onclick=()=>finish({...rect});
+ });
+}
+async function compressScreenshot(img,rect=fullCrop()){
+ // iOS Safari can return PNG when a WebP canvas encoder is unsupported. Explicit JPEG avoids that fallback.
+ const sx=Math.floor(rect.x*img.naturalWidth),sy=Math.floor(rect.y*img.naturalHeight),sw=Math.max(1,Math.min(img.naturalWidth-sx,Math.round(rect.w*img.naturalWidth))),sh=Math.max(1,Math.min(img.naturalHeight-sy,Math.round(rect.h*img.naturalHeight)));
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{alpha:false});
+ if(!ctx)throw Error("无法处理图片，请重新上传。");
+ try{
+  for(const max of [2400,2000,1600,1200,900,600]){
+   const scale=Math.min(1,max/Math.max(sw,sh));canvas.width=Math.max(1,Math.round(sw*scale));canvas.height=Math.max(1,Math.round(sh*scale));ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
+   for(const quality of [.93,.83,.72,.6,.48,.36]){
+    const data=canvas.toDataURL("image/jpeg",quality);
+    if(allowedImage(data)&&data.length<=2100000)return data;
+   }
+  }
+  throw Error("无法压缩图片，请缩小裁剪范围再试。");
+ }finally{canvas.width=1;canvas.height=1}
 }
 function openQuickCapture(){openNew()}
 function editProduct(id){const p=(current?.products||[]).find(x=>x.id===id);if(!p)return;if(drawerDirty&&!confirm("放弃未保存内容？"))return;renderDetail();addProduct({existing:p})}
@@ -265,7 +436,7 @@ function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
  const recordId=current?.id,formBox=document.createElement("div");formBox.className="product-form";
  const destinations=quick?'<div class="field full quick-target"><label for="captureDestination">记录到</label><select class="input" id="captureDestination"><option value="">新建商品需求</option>'+records.filter(r=>r.stage!=="archived").map(r=>'<option value="'+safe(r.id)+'">'+safe(r.title)+'</option>').join("")+'</select></div><div class="field full" id="quickMarket">'+marketField({})+'</div>':"";
  formBox.innerHTML=(embedded?"":'<h3 class="sectiontitle">'+(existing?"编辑商品证据":"添加商品截图")+'</h3>')+'<'+(embedded?'div':'form')+' id="productForm"><div class="formgrid">'+
-   '<div class="field full"><label>商品截图'+(embedded?"（选填）":"")+'</label><div class="upload-zone" id="productUpload" tabindex="0"><input id="productFile" type="file" accept="image/*" hidden><button type="button" id="pickProduct">＋ 选择截图</button><span class="small muted">上传、拖拽或粘贴一张截图'+(embedded?"，可自动识别商品与价格":"")+'</span><div id="productPreview" class="preview-hidden"></div></div><div class="ocr-status" id="ocrStatus" role="status" '+(embedded?"hidden":"")+'>上传后在浏览器中提取文字、价格和关键词。</div><div id="ocrCandidates" '+(embedded?"hidden":"")+'></div><button type="button" id="retryOCR" class="small" disabled '+(embedded?"hidden":"")+'>重新识别</button>'+(embedded?'<button type="button" id="removeCaptureImage" class="small" hidden>移除截图</button>':"")+'</div>'+
+   '<div class="field full"><label>商品截图'+(embedded?"（选填）":"")+'</label><div class="upload-zone" id="productUpload" tabindex="0"><input id="productFile" type="file" accept="image/*" hidden><button type="button" id="pickProduct">＋ 选择截图</button><span class="upload-hint small muted">支持截图、拖拽或粘贴</span><div id="productPreview" class="preview-hidden"></div></div><div class="ocr-status" id="ocrStatus" role="status" '+(embedded?"hidden":"")+'>等待上传</div><div id="ocrCandidates" '+(embedded?"hidden":"")+'></div><div class="product-image-actions" id="productImageActions" hidden><button type="button" id="cropProduct" class="small">裁剪</button><button type="button" id="retryOCR" class="small" disabled>重新识别</button>'+(embedded?'<button type="button" id="removeCaptureImage" class="small" hidden>移除截图</button>':"")+'</div></div>'+
    (embedded?'<div class="product-fields" id="captureProductFields" hidden>':"")+destinations+select("platform","来源平台",["待确认","亚马逊","小红书","淘宝","1688","天猫","京东","拼多多","抖音","其他"],"待确认")+select("kind","价格类型",["终端售价","进货价"],"终端售价")+
    input("name","商品名称","",{full:true,placeholder:"商品标题，可修改识别结果"})+input("keywords","关键词","",{full:true,placeholder:"关键词用逗号分隔，可修改识别结果"})+
    input("price","截图价格 / 区间","",{placeholder:"例如 29.99 或 12.00–15.00"})+select("currency","币种",["待确认","CNY","USD","JPY","EUR","GBP","CAD","AUD","HKD","其他"],"待确认")+
@@ -273,30 +444,82 @@ function addProduct({quick=false,existing=null,embedded=false,host=null}={}){
    '</div>'+input("ocr","识别原文（可编辑）","",{full:true,area:true})+'</details><div '+(embedded?'hidden':'')+' class="'+(quick?"quick-footer":"d-flex")+'" style="justify-content:flex-end;margin-top:16px"><button type="button" id="cancelProduct">取消</button><button type="'+(embedded?"button":"submit")+'" id="saveProduct" class="primary" disabled>保存商品证据</button></div></'+(embedded?'div':'form')+'>';
  const body=host||$("drawer").querySelector(".dbody");body.append(formBox);
  const form=$("productForm"),file=$("productFile"),upload=$("productUpload"),preview=$("productPreview"),status=$("ocrStatus"),retry=$("retryOCR"),save=$("saveProduct");
- let image="",filename="",task=0,busy=false,reading=false;
+ let image="",filename="",task=0,busy=false,reading=false,cropSource=null,cropRect=fullCrop();
  const still=()=>document.contains(form)&&(embedded||quick||current?.id===recordId);
  if(embedded){form.querySelectorAll("[name]").forEach(el=>el.name="product_"+el.name);form.querySelectorAll("[id^=f_]").forEach(el=>el.id="p_"+el.id.slice(2));form.querySelectorAll("label[for^=f_]").forEach(el=>el.htmlFor="p_"+el.htmlFor.slice(2));}
  const field=k=>embedded?form.querySelector('[name="product_'+k+'"]'):form.elements.namedItem(k);
  const getProduct=()=>image?{...Object.fromEntries(productFields.filter(k=>field(k)).map(k=>[k,field(k).value])),image,filename}:null;
- function reveal(){if(embedded){["ocrStatus","ocrCandidates","retryOCR","captureProductFields","productExtra","removeCaptureImage"].forEach(id=>$(id).hidden=!image);}}
- if(embedded){$("removeCaptureImage").onclick=()=>{task++;busy=false;reading=false;image="";filename="";preview.innerHTML="";preview.className="preview-hidden";file.value="";productFields.forEach(k=>{const el=field(k);if(el)el.value=el.tagName==="SELECT"?el.options[0].value:""});$("ocrCandidates").innerHTML="";reveal();drawerDirty=true};}
+ function reveal(){if(embedded){["ocrStatus","ocrCandidates","productImageActions","captureProductFields","productExtra","removeCaptureImage"].forEach(id=>$(id).hidden=!image);}}
+ if(embedded){$("removeCaptureImage").onclick=()=>{task++;busy=false;reading=false;clearAuto();image="";filename="";cropSource=null;cropRect=fullCrop();preview.innerHTML="";preview.className="preview-hidden";file.value="";productFields.forEach(k=>{const el=field(k);if(el)el.value=el.tagName==="SELECT"?el.options[0].value:""});$("ocrCandidates").innerHTML="";reveal();drawerDirty=true};}
 
- function showPreview(){preview.innerHTML='<img src="'+safe(image)+'" alt="已上传截图"><div><b>'+safe(filename||"已保存截图")+'</b><span class="small muted">截图已读取 · 可先保存，稍后校对</span></div>';preview.className="product-preview";save.disabled=false;retry.disabled=false;reveal()}
+ function showPreview(){preview.innerHTML='<img src="'+safe(image)+'" alt="已上传截图"><div><b>'+safe(filename||"已保存截图")+'</b><span class="small muted">截图已添加</span></div>';preview.className="product-preview";save.disabled=false;retry.disabled=false;$("productImageActions").hidden=false;reveal()}
  if(existing){image=existing.image||"";filename=existing.filename||"";productFields.forEach(k=>{if(field(k)&&existing[k]!==undefined)field(k).value=existing[k]});if(image){showPreview();status.textContent="可编辑识别结果，或重新识别原图。"}}
  if(quick){$("captureDestination").onchange=()=>{$("quickMarket").hidden=!!$("captureDestination").value;drawerDirty=true}}
- function showCandidates(text){const choices=pricesFromText(text,field("platform").value),box=$("ocrCandidates");box.innerHTML=choices.length?'<div class="small muted" style="margin-bottom:6px">检测到 '+choices.length+' 个价格候选 · 请选取对应价格</div>'+choices.map((c,i)=>'<button type="button" class="price-candidate" data-price-index="'+i+'">'+safe(c.label)+" · "+safe(c.currency)+'</button>').join(""):'<span class="small muted">没有发现明确带货币符号的价格，可以手动填写。</span>';box.querySelectorAll("[data-price-index]").forEach(b=>b.onclick=()=>{const c=choices[Number(b.dataset.priceIndex)];field("price").value=c.price;field("currency").value=c.currency;drawerDirty=true});if(choices.length===1&&!field("price").value){field("price").value=choices[0].price;field("currency").value=choices[0].currency;}}
+ const touched=new WeakSet(),auto=new Map();let autoMarket=null;
+ function userTouched(e){if(e.target.matches("input,textarea,select")){touched.add(e.target);auto.delete(e.target)}}
+ form.addEventListener("input",userTouched);form.addEventListener("change",userTouched);
+ if(embedded){$("capture").addEventListener("input",userTouched);$("capture").addEventListener("change",userTouched)}
+ function setAuto(el,value,defaults=[]){if(!el||value===undefined||value===null||value===""||touched.has(el))return false;if(el.value&&!defaults.includes(el.value)&&!auto.has(el))return false;el.value=value;if(el.value!==String(value))return false;auto.set(el,el.value);return true}
+ function clearAuto(){if(autoMarket&&embedded){const radios=[...$("capture").querySelectorAll('input[name="market"]')];if(!radios.some(r=>touched.has(r))&&radios.some(r=>r.checked&&r.value===autoMarket))radios.find(r=>r.value==="待判断").checked=true;autoMarket=null}for(const [el,value] of auto){if(!touched.has(el)&&el.value===value){if(el.tagName==="SELECT")el.value=el.options[0].value;else el.value=""}}auto.clear()}
+ function showCandidates(data){const choices=data.candidates,box=$("ocrCandidates");
+  if(choices.length<=1){box.innerHTML="";box.hidden=true}
+  else{box.hidden=false;box.innerHTML='<div class="small muted" style="margin-bottom:5px">价格候选'+(data.price?" · 已填入建议价格":" · 请选择")+'</div>'+choices.map((c,i)=>'<button type="button" class="price-candidate" data-price-index="'+i+'">'+safe(c.label)+(c.currency!=="待确认"?" · "+safe(c.currency):"")+'</button>').join("");box.querySelectorAll("[data-price-index]").forEach(b=>b.onclick=()=>{const c=choices[Number(b.dataset.priceIndex)];for(const k of ["price","currency"]){const el=field(k);el.value=k==="price"?c.price:c.currency;touched.add(el);auto.delete(el)}drawerDirty=true})}
+  if(data.price){setAuto(field("price"),data.price.price);if(field("price").value===data.price.price)setAuto(field("currency"),data.price.currency,["待确认"])}
+ }
+ function applyRecognition(text){
+  const data=extractProductFields(text,field("platform").value);
+  setAuto(field("platform"),data.platform,["待确认"]);setAuto(field("kind"),data.kind,["终端售价"]);
+  for(const k of ["name","keywords","unit","moq","url"])setAuto(field(k),data[k]);
+  showCandidates(data);
+  if(embedded){
+   setAuto($("f_title"),field("name").value||data.name);
+   if(data.platform!=="待确认")setAuto($("f_source"),data.platform);
+   if(data.url)setAuto($("f_url"),data.url);
+   if(data.region)setAuto($("f_market_region"),data.region);
+   const radios=[...$("capture").querySelectorAll('input[name="market"]')];
+   if(!radios.some(r=>touched.has(r))&&data.market!=="待判断"&&radios.some(r=>r.checked&&r.value==="待判断")){radios.find(r=>r.value===data.market).checked=true;autoMarket=data.market;}
+  }
+  return data;
+ }
  async function recognize(){
-  if(!image||busy)return;const own=++task;busy=true;retry.disabled=true;status.textContent="正在加载识别引擎，首次需要下载语言模型…";let worker;
-  try{const lib=await loadOCR();if(!still()||own!==task)return;worker=await lib.createWorker(["chi_sim","eng"],1,{logger:m=>{if(still()&&own===task&&m.status==="recognizing text")status.textContent="正在识别截图 "+Math.round((m.progress||0)*100)+"%…";}});const result=await worker.recognize(image);if(!still()||own!==task)return;const text=result.data.text||"";field("ocr").value=text;const extracted=keywordsFromText(text);
-   if(field("platform").value==="待确认"){const m=[["1688",/1688\.com|阿里巴巴/i],["亚马逊",/\bamazon\b|亚马逊/i],["小红书",/小红书|xiaohongshu/i],["淘宝",/淘宝|taobao/i],["天猫",/天猫|tmall/i],["京东",/京东|jd\.com/i],["拼多多",/拼多多/i],["抖音",/抖音/i]].find(pair=>pair[1].test(text));if(m){field("platform").value=m[0];if(m[0]==="1688")field("kind").value="进货价";}}if(!field("name").value)field("name").value=extracted.name;if(!field("keywords").value)field("keywords").value=extracted.keywords;if(embedded&&!$("f_title").value.trim()&&extracted.name)$("f_title").value=extracted.name;showCandidates(text);status.textContent=text.trim()?"已提取候选关键词与价格，请核对商品规格及价格。":"未识别到文字，请补充商品信息或重新上传清晰截图。";drawerDirty=true;
-  }catch(e){if(still()&&own===task)status.textContent="识别暂不可用："+e.message+"。你可以继续手动填写并保存。"}finally{if(worker)try{await worker.terminate()}catch{}if(still()&&own===task){busy=false;retry.disabled=false}}
+  if(!image||busy)return;const own=++task;busy=true;retry.disabled=true;$("cropProduct").disabled=true;status.dataset.state="";status.textContent="加载识别模型…";let worker,expired=false;
+  try{
+   const lib=await timeoutPromise(loadOCR(),45000,"识别组件加载超时");
+   if(!still()||own!==task)return;
+   const creating=lib.createWorker(["chi_sim","eng"],1,{logger:m=>{if(still()&&own===task&&m.status==="recognizing text")status.textContent="识别中 "+Math.round((m.progress||0)*100)+"%"}});
+   creating.then(w=>{if(expired)w.terminate().catch(()=>{})}).catch(()=>{});
+   worker=await timeoutPromise(creating,90000,"语言模型加载超时");
+   if(!still()||own!==task)return;
+   const result=await timeoutPromise(worker.recognize(image),90000,"截图识别超时");
+   if(!still()||own!==task)return;
+   const text=result.data.text||"";field("ocr").value=text;const extracted=applyRecognition(text);
+   status.dataset.state=text.trim()?"done":"error";
+   status.textContent=text.trim()?(extracted.candidates.length>1&&!extracted.price?"识别完成 · 请选择价格":!extracted.price?"识别完成 · 未读到明确价格":"识别完成 · 已填入可识别字段"):"未识别到文字，可裁剪重试。";
+   drawerDirty=true;
+  }catch(e){expired=true;if(still()&&own===task){status.dataset.state="error";status.textContent="识别失败 · "+e.message+"。可重试或手动填写。";}}
+  finally{if(worker)try{await worker.terminate()}catch{}if(still()&&own===task){busy=false;retry.disabled=false;$("cropProduct").disabled=false}}
  }
- async function attach(f){
-  if(!f||reading)return;if(busy){status.textContent="正在识别上一张，完成后可更换图片。";return}
-  reading=true;status.hidden=false;status.textContent="正在读取截图…";try{image=await compressScreenshot(f);if(!still())return;filename=f.name;showPreview();drawerDirty=true;void recognize()}catch(e){status.textContent=e.message}finally{reading=false}
+ async function attach(f,reopen=false){
+  if(!f||reading)return;
+  if(busy){status.textContent="识别中，完成后可重新裁剪。";return}
+  reading=true;status.hidden=false;status.dataset.state="";status.textContent="读取图片…";
+  try{
+   const source=reopen&&cropSource?cropSource:await decodeScreenshot(f);
+   if(!still())return;
+   const selected=await chooseScreenshotCrop(source,reopen?cropRect:fullCrop());
+   if(!still())return;
+   if(!selected){status.textContent=image?"截图已添加":"未选择截图";if(!image&&embedded)status.hidden=true;file.value="";return}
+   status.textContent="压缩图片…";
+   const compressed=await compressScreenshot(source,selected);
+   if(!still())return;
+   clearAuto();cropSource=source;cropRect=selected;image=compressed;filename=reopen?filename:(f.name||"商品截图");showPreview();drawerDirty=true;
+   void recognize();
+  }catch(e){if(still()){status.hidden=false;status.dataset.state="error";status.textContent=e.message;file.value="";}}
+  finally{reading=false}
  }
+ $("cropProduct").onclick=()=>{if(image)attach(cropSource||image,true)};
  $("pickProduct").onclick=()=>file.click();file.onchange=()=>attach(file.files[0]);upload.addEventListener("dragover",e=>{e.preventDefault();upload.classList.add("drag")});upload.addEventListener("dragleave",()=>upload.classList.remove("drag"));upload.addEventListener("drop",e=>{e.preventDefault();upload.classList.remove("drag");attach(e.dataTransfer.files[0])});form.addEventListener("paste",e=>{const f=[...e.clipboardData?.items||[]].find(i=>i.type.startsWith("image/"))?.getAsFile();if(f){e.preventDefault();attach(f)}});
- retry.onclick=recognize;form.addEventListener("input",()=>drawerDirty=true);field("ocr").addEventListener("change",()=>showCandidates(field("ocr").value));field("platform").addEventListener("change",()=>{if(field("platform").value==="1688")field("kind").value="进货价";if(field("ocr").value)showCandidates(field("ocr").value)});
+ retry.onclick=recognize;form.addEventListener("input",()=>drawerDirty=true);field("ocr").addEventListener("change",()=>applyRecognition(field("ocr").value));field("platform").addEventListener("change",()=>{if(field("platform").value==="1688"&&!touched.has(field("kind"))){field("kind").value="进货价";auto.set(field("kind"),"进货价")}if(field("ocr").value)applyRecognition(field("ocr").value)});
  if(embedded){return {getProduct,loading:()=>reading,attach,stop:()=>{task++;busy=false}}}
  $("cancelProduct").onclick=()=>{if(drawerDirty&&!confirm("放弃未保存的截图？"))return;task++;drawerDirty=false;if(quick)closeDrawer(true);else renderDetail()};
  form.onsubmit=async e=>{e.preventDefault();if(!image||!still()||save.disabled)return;save.disabled=true;try{let p=Object.fromEntries(new FormData(form));const product={...p,image,filename};
